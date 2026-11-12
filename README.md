@@ -8,6 +8,16 @@ Proyek ini bertujuan mengelompokkan wilayah berdasarkan kombinasi indikator sosi
 
 Analisis bersifat eksploratif. Label seperti "Kerawanan Tinggi", "Kerawanan Sedang", dan "Kerawanan Rendah" tidak dimaksudkan sebagai bukti kausal bahwa indikator kesejahteraan menyebabkan perceraian.
 
+## Peta Interaktif
+
+[Buka peta interaktif](https://maliknaharmn.github.io/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/) · [Lihat file HTML](docs/index.html)
+
+[![Pratinjau peta klaster kerawanan perceraian kabupaten dan kota di Jawa Timur](assets/screenshots/map-cluster.webp)](https://maliknaharmn.github.io/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/)
+
+Peta menampilkan 38 kabupaten dan kota di Jawa Timur. Sebanyak 34 wilayah memiliki hasil klaster, dan 4 wilayah berwarna abu-abu karena data untuk pengelompokan tidak tersedia. Arahkan kursor atau ketuk wilayah untuk melihat nama, klaster, dan indikator yang tersedia.
+
+Peta dibuat dengan Folium. Batas wilayah 2020 bersumber dari BPS, WFP, dan OCHA ROAP melalui geoBoundaries dan dipasangkan dengan hasil klaster berdasarkan nama kabupaten atau kota. [Sumber batas wilayah](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/) · [Lisensi CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) · [Atribusi basemap OpenStreetMap](https://www.openstreetmap.org/copyright)
+
 ## Metode
 
 Tahapan analisis:
@@ -65,7 +75,7 @@ Wilayah dengan `tingkat_cerai` tertinggi pada hasil sementara:
 Beberapa hal yang perlu diperbaiki sebelum repository dipublikasikan:
 
 - Output `cluster_result.csv` saat ini berisi 34 wilayah, sedangkan Jawa Timur memiliki 38 kabupaten/kota. Empat wilayah dikeluarkan pada proses cleaning karena data perceraian tidak normal atau kosong.
-- Merge GeoJSON berhasil pada 34 dari 38 wilayah. Jika ingin klaim "seluruh Jawa Timur", data empat wilayah tersebut perlu diperbaiki atau diberi kategori "Tidak Ada Data" tanpa dikeluarkan dari peta.
+- Peta tetap menampilkan batas 38 wilayah. Empat wilayah yang tidak memiliki hasil klaster ditandai abu-abu.
 - Ada duplikasi cell merge GeoJSON pada notebook. Cukup simpan satu cell.
 - `plt.savefig('scatterplot_cluster.png')` sebaiknya dipanggil sebelum `plt.show()` agar gambar tersimpan dengan benar.
 - Nilai silhouette `0.354` menunjukkan struktur cluster masih sedang/lemah. Untuk artikel ilmiah, perlu uji tambahan seperti elbow method, silhouette untuk beberapa nilai `k`, dan pembahasan keterbatasan.
@@ -80,8 +90,7 @@ Beberapa hal yang perlu diperbaiki sebelum repository dipublikasikan:
 |   |-- README.md
 |   `-- sample_jatim_indicators.csv
 |-- docs/
-|   |-- evaluasi_project.md
-|   `-- format_jurnal.md
+|   `-- index.html
 |-- outputs/
 |-- assets/
 |   `-- screenshots/
@@ -104,7 +113,7 @@ Beberapa hal yang perlu diperbaiki sebelum repository dipublikasikan:
 Output utama:
 
 - `cluster_result.csv`: tabel hasil clustering.
-- `map_cluster.html`: peta interaktif Folium.
+- Notebook menghasilkan peta interaktif Folium di `outputs/map_cluster.html`. [Versi HTML untuk publik](docs/index.html) tersedia di repo.
 - `peta_choropleth_pysal_jatim_tingkat_cerai.png`: peta statis untuk laporan/jurnal.
 - `scatterplot_cluster.png`: scatter plot cluster.
 
