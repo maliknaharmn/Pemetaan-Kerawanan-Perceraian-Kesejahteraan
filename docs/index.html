@@ -7,13 +7,21 @@
   <title>Pemetaan Rasio Cerai di Jawa Timur | Muhammad Malik Nahar</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/case-switcher.css">
   <style>
     :root { --theme: state(0); --attr-data-background: var(--theme); }
     .background-switch:on(click) { --theme: cycle(0, 1, 2, 3, 4, 5, 6, 7, 8, 9); }
+    .case-switcher { --case-open: state(false); --case-back: state(false); }
+    .case-trigger:on(click) { --case-open: toggle(); --case-back: set(false); }
+    .case-switcher:on(keydown(Escape)) { --case-open: set(false); --case-back: set(true); }
+    .case-switcher:on(outside(click)) { --case-open: set(false); }
+    .case-trigger { --attr-aria-expanded: var(--case-open); focus: when(--case-back); }
+    .case-switcher:when(--case-open) .case-options { display: block; }
+    .case-options a { focus: when(--case-open); }
   </style>
   <script src="./vendor/reactive-css/reactive-css.min.js" defer></script>
   <script src="./assets/copy-snippet.js" defer></script>
-  <noscript><style>.map-frame,.background-switch{display:none}</style></noscript>
+  <noscript><style>.map-frame,.background-switch,.case-switcher{display:none}</style></noscript>
 </head>
 <body id="top">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,7 +43,16 @@
     </div>
     <div class="context-bar">
       <div class="shell context-row">
-        <p>Studi kasus 01 <span aria-hidden="true">·</span> Jawa Timur, 2023</p>
+        <div class="case-switcher">
+          <button class="case-trigger" type="button" aria-expanded="false" aria-controls="case-options">
+            <span>Studi kasus 01: <strong>Rasio Cerai</strong></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="case-options" id="case-options" aria-label="Studi kasus portofolio">
+            <li aria-current="page"><span>Studi kasus 01</span><strong>Rasio Cerai</strong><span class="case-current">Aktif</span></li>
+            <li><a href="https://maliknaharmn.github.io/prediksi-penduduk-miskin/"><span>Studi kasus 02</span><strong>Prediksi Kemiskinan</strong></a></li>
+          </ul>
+        </div>
         <button type="button" class="background-switch">ganti background</button>
         <nav aria-label="Bagian halaman">
           <a href="#peta">Peta</a>
@@ -228,7 +245,7 @@ run([sys.executable, "scripts/build_portfolio.py"], cwd=repo, check=True)</code>
       </nav>
       <nav aria-labelledby="footer-portofolio">
         <h2 id="footer-portofolio">Portofolio</h2>
-        <ul><li><a href="https://github.com/maliknaharmn">Profil GitHub</a></li></ul>
+        <ul><li><a href="https://maliknaharmn.github.io/prediksi-penduduk-miskin/">Studi kasus 02: Prediksi Kemiskinan</a></li><li><a href="https://github.com/maliknaharmn">Profil GitHub</a></li></ul>
       </nav>
     </div>
     <div class="footer-meta"><span>Studi kasus 01 · Data 2023</span><span>Analisis eksploratif tingkat kabupaten/kota</span></div>

@@ -409,6 +409,9 @@ code { font: 500 0.87em var(--mono); overflow-wrap: anywhere; }
 }
 
 @media (max-width: 460px) {
+  .context-row { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .background-switch { grid-column: 1; justify-self: start; }
+  .case-trigger { max-width: 100%; }
   h1 { font-size: 33px; }
   .header-row { padding-block: 7px; }
   .header-row .wordmark { font-size: 14px; }
