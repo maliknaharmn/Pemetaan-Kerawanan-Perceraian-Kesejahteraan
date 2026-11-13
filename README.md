@@ -1,119 +1,65 @@
-# Analisis Klaster Daerah Rawan Perceraian Berdasarkan Indikator Kesejahteraan Masyarakat
+# Pemetaan Rasio Cerai di Jawa Timur
 
-Portfolio data science untuk memetakan kerawanan perceraian kabupaten/kota di Jawa Timur menggunakan indikator kesejahteraan masyarakat. Proyek ini menggabungkan EDA, feature engineering, standardisasi fitur, K-Means clustering, silhouette score, dan visualisasi peta choropleth.
+Studi kasus data science oleh Muhammad Malik Nahar. Proyek ini mengelompokkan kabupaten/kota di Jawa Timur berdasarkan profil kesejahteraan dan rasio cerai tercatat pada 2023, lalu menyajikannya lewat peta Folium dan dokumentasi teknis.
 
-## Ringkasan Proyek
+**[Buka studi kasus dan peta interaktif](https://maliknaharmn.github.io/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/)** · [CSV hasil](docs/assets/cluster-result.csv) · [Ringkasan analisis](docs/assets/analysis.json) · [Notebook Colab](https://colab.research.google.com/github/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/notebooks/rasio_cerai_jatim.ipynb)
 
-Proyek ini bertujuan mengelompokkan wilayah berdasarkan kombinasi indikator sosial-ekonomi dan rasio perceraian. Output utama berupa tabel hasil cluster dan peta interaktif yang dapat dipakai sebagai bahan eksplorasi awal untuk melihat pola kerawanan perceraian antarwilayah.
+## Data dan Metode
 
-Analisis bersifat eksploratif. Label seperti "Kerawanan Tinggi", "Kerawanan Sedang", dan "Kerawanan Rendah" tidak dimaksudkan sebagai bukti kausal bahwa indikator kesejahteraan menyebabkan perceraian.
+Unit analisisnya satu kabupaten/kota. Rasio cerai dihitung sebagai `100 × jumlah cerai tercatat / jumlah nikah tercatat` pada tahun yang sama, jika jumlah nikah positif. IPM, TPT, kemiskinan, dan rasio cerai distandardisasi dengan `StandardScaler` sebelum K-Means. PCA merangkum 87,41% variasi fitur pada dua komponen dan hanya digunakan untuk visualisasi.
 
-## Metode
+Dari 38 wilayah, tiga tidak memiliki data perceraian (Kota Blitar, Kota Mojokerto, dan Kota Batu). Kota Pasuruan dikeluarkan karena rasionya ekstrem (138,61 per 100 nikah); rasio di atas 100 tidak otomatis tidak valid. Empat wilayah tersebut tetap ditampilkan tanpa klaster. Peta menggabungkan hasil model dengan batas ADM2 melalui kode wilayah. Koordinat tidak digunakan untuk melatih K-Means.
 
-Tahapan analisis:
+## Hasil Akhir
 
-1. Load data indikator kabupaten/kota.
-2. Validasi kolom dan tipe data.
-3. Feature engineering `tingkat_cerai`.
-4. Handling missing value.
-5. EDA dengan korelasi dan scatter plot.
-6. Standardisasi fitur dengan `StandardScaler`.
-7. Clustering menggunakan `KMeans(n_clusters=3, random_state=42)`.
-8. Evaluasi cluster menggunakan silhouette score.
-9. Merge hasil cluster dengan GeoJSON kabupaten/kota Jawa Timur.
-10. Visualisasi peta choropleth interaktif menggunakan Folium.
+Pada 34 wilayah, K-Means dengan `random_state=42` dan `n_init=10` menghasilkan skor silhouette **0,298; 0,354; 0,308; 0,268** untuk `k=2, 3, 4, 5`. Tiga klaster dipilih karena skornya tertinggi pada rentang itu, tetapi 0,354 menunjukkan pemisahan terbatas.
 
-Fitur yang digunakan pada MVP:
-
-| Fitur | Keterangan |
-| --- | --- |
-| `ipm` | Indeks Pembangunan Manusia |
-| `tpt` | Tingkat Pengangguran Terbuka |
-| `kemiskinan` | Persentase penduduk miskin |
-| `tingkat_cerai` | `jumlah_cerai / jumlah_nikah * 100` |
-
-## Hasil Sementara
-
-Berdasarkan file `cluster_result.csv` yang diekspor dari notebook:
-
-| Label cluster | Jumlah wilayah | Rata-rata IPM | Rata-rata TPT | Rata-rata kemiskinan | Rata-rata tingkat cerai |
+| Profil rerata rasio | Wilayah | Rerata rasio cerai per 100 nikah | Rerata IPM | Rerata TPT (%) | Rerata kemiskinan (%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Kerawanan Tinggi | 4 | 82.78 | 6.86 | 4.66 | 37.76 |
-| Kerawanan Sedang | 22 | 72.98 | 4.79 | 9.80 | 30.93 |
-| Kerawanan Rendah | 8 | 68.40 | 3.03 | 16.73 | 26.39 |
+| Lebih rendah | 8 | 26,39 | 68,40 | 3,03 | 16,73 |
+| Sedang | 22 | 30,93 | 72,98 | 4,79 | 9,80 |
+| Lebih tinggi | 4 | 37,76 | 82,78 | 6,86 | 4,66 |
 
-Silhouette score pada notebook: `0.354`.
+Label diurutkan menurut rerata rasio antarwilayah, tanpa pembobotan jumlah nikah. Label bukan ambang rasio. Karena rasio juga menjadi fitur model, perbedaannya antar klaster bukan validasi independen. Rasio ini bukan proporsi pasangan dari angkatan pernikahan yang sama; hasil satu tahun ini tidak membuktikan hubungan kausal atau memprediksi risiko individu.
 
-Interpretasi awal:
+### Uji Kepekaan
 
-- Cluster kerawanan tinggi berisi wilayah dengan rata-rata `tingkat_cerai` paling tinggi dan cenderung memiliki IPM serta TPT yang lebih tinggi.
-- Cluster kerawanan rendah memiliki rata-rata kemiskinan lebih tinggi, tetapi tingkat cerai lebih rendah.
-- Pola ini perlu dibaca hati-hati karena rasio perceraian dapat dipengaruhi kualitas pencatatan, akses lembaga peradilan, struktur urban, migrasi, dan faktor sosial-budaya.
+Ketika Kota Pasuruan dimasukkan dan model `k=3` dilatih ulang dengan prosedur yang sama, muncul klaster satu anggota dan kesesuaian pengelompokan untuk 34 wilayah yang sama turun ke **ARI 0,313** (1 berarti identik). Skor silhouette menjadi 0,371 pada 35 wilayah, tetapi tidak dapat dibandingkan langsung karena sampelnya berbeda. Hasil utama tetap memakai 34 wilayah; uji ini menunjukkan bahwa pilihan eksklusi penting untuk interpretasi.
 
-Wilayah dengan `tingkat_cerai` tertinggi pada hasil sementara:
+## Jalankan Ulang
 
-| Wilayah | Cluster | Tingkat cerai |
-| --- | --- | ---: |
-| Kota Malang | Kerawanan Tinggi | 47.55 |
-| Kabupaten Blitar | Kerawanan Sedang | 40.00 |
-| Kabupaten Banyuwangi | Kerawanan Sedang | 38.07 |
-| Kabupaten Mojokerto | Kerawanan Sedang | 36.57 |
-| Kota Surabaya | Kerawanan Tinggi | 35.39 |
+1. [Buka notebook reproduksi di Google Colab](https://colab.research.google.com/github/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/notebooks/rasio_cerai_jatim.ipynb).
+2. Jalankan sel dari atas. Notebook mengambil input repo, memanggil generator yang sama, dan menampilkan profil klaster serta grafik.
+3. Unduh ZIP hasil. Buka `maps/map_cluster.html` di browser untuk meninjau peta.
 
-## Catatan Evaluasi
+Untuk menghasilkan artefak di komputer lokal:
 
-Beberapa hal yang perlu diperbaiki sebelum repository dipublikasikan:
-
-- Output `cluster_result.csv` saat ini berisi 34 wilayah, sedangkan Jawa Timur memiliki 38 kabupaten/kota. Empat wilayah dikeluarkan pada proses cleaning karena data perceraian tidak normal atau kosong.
-- Merge GeoJSON berhasil pada 34 dari 38 wilayah. Jika ingin klaim "seluruh Jawa Timur", data empat wilayah tersebut perlu diperbaiki atau diberi kategori "Tidak Ada Data" tanpa dikeluarkan dari peta.
-- Ada duplikasi cell merge GeoJSON pada notebook. Cukup simpan satu cell.
-- `plt.savefig('scatterplot_cluster.png')` sebaiknya dipanggil sebelum `plt.show()` agar gambar tersimpan dengan benar.
-- Nilai silhouette `0.354` menunjukkan struktur cluster masih sedang/lemah. Untuk artikel ilmiah, perlu uji tambahan seperti elbow method, silhouette untuk beberapa nilai `k`, dan pembahasan keterbatasan.
-
-## Struktur Repository
-
-```text
-.
-|-- notebooks/
-|   `-- divorce_vulnerability_clustering_jatim.ipynb
-|-- data/
-|   |-- README.md
-|   `-- sample_jatim_indicators.csv
-|-- docs/
-|   |-- evaluasi_project.md
-|   `-- format_jurnal.md
-|-- outputs/
-|-- assets/
-|   `-- screenshots/
-|-- requirements.txt
-`-- README.md
+```sh
+python -m pip install -r requirements.txt
+python scripts/build_portfolio.py
+python -m unittest discover -s tests
 ```
 
-## Cara Menjalankan di Google Colab
+Output default ada di `outputs/portfolio/`. Untuk memperbarui artefak website, jalankan `python scripts/build_portfolio.py --output-dir docs`, sesuaikan angka di `docs/index.html`, lalu jalankan ulang tes. Tes mencocokkan ulang profil, skor, dan pemetaan kode wilayah dengan artefak publik serta mereproduksi uji kepekaan. Notebook awal dipertahankan sebagai riwayat, bukan sebagai sumber reproduksi halaman.
 
-1. Upload repository ke GitHub atau Google Drive.
-2. Buka notebook di Google Colab.
-3. Jalankan cell instalasi library.
-4. Mount Google Drive jika data disimpan di Drive.
-5. Sesuaikan `BASE_DIR`, `DATA_PATH`, `GEO_PATH`, dan `GEOJSON_KEY`.
-6. Jalankan semua cell dari awal sampai akhir.
-7. Ambil output dari folder `outputs/`.
+## Preview dan GitHub Pages
 
-## Output
+Buka `docs/index.html` langsung di browser untuk melihat halaman dan poligon secara offline. Basemap OpenStreetMap aktif secara default saat halaman disajikan melalui HTTP/HTTPS dan memerlukan koneksi internet. Untuk melihatnya saat preview lokal, gunakan `python3 -m http.server 8000 --directory docs`, lalu buka `http://localhost:8000/`. Situs tidak butuh Node.js, backend, atau proses build. Aturan visual tercatat di [DESIGN.md](DESIGN.md).
 
-Output utama:
+GitHub Pages menerbitkan direktori `/docs` dari branch `main`. Perubahan Python baru memengaruhi situs setelah artefak dihasilkan ulang dan ikut di-commit. Halaman juga menyediakan satu sel Colab siap salin di bagian Reproduksi.
 
-- `cluster_result.csv`: tabel hasil clustering.
-- `map_cluster.html`: peta interaktif Folium.
-- `peta_choropleth_pysal_jatim_tingkat_cerai.png`: peta statis untuk laporan/jurnal.
-- `scatterplot_cluster.png`: scatter plot cluster.
+```text
+docs/                 Halaman statis, peta, grafik, tabel, dan runtime browser
+data/                 Input indikator 2023 dan skema data
+notebooks/            Notebook reproduksi dan notebook awal
+scripts/              Generator artefak analisis dan peta
+tests/                Pemeriksaan konsistensi artefak dan uji kepekaan
+outputs/              Hasil eksekusi lokal (bukan sumber GitHub Pages)
+```
 
-## Tech Stack
+## Sumber dan Atribusi
 
-- Python
-- pandas, numpy
-- scikit-learn
-- matplotlib, seaborn
-- geopandas
-- folium
-- mapclassify
+- **Indikator:** tabel olahan proyek `data/data_jatim_indicators.csv`; rujukan [Provinsi Jawa Timur Dalam Angka 2024](https://jatim.bps.go.id/id/publication/2024/02/28/53a51c3ca566561a72d10bde), BPS Provinsi Jawa Timur. File contoh sintetis tidak digunakan pada hasil final.
+- **Batas administratif:** [geoBoundaries Indonesia ADM2, IDN-ADM2-22746128](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/), sumber BPS, World Food Programme, dan OCHA ROAP. [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Berkas publik diambil dari [rilis geoBoundaries yang dipatok](https://github.com/wmgeolab/geoBoundaries/blob/9469f09/releaseData/gbOpen/IDN/ADM2/geoBoundaries-IDN-ADM2_simplified.geojson), dipilih untuk 38 wilayah Jawa Timur, diberi kode proyek, dan digabungkan dengan hasil analisis. Peta HTML lama tidak disalin ke folder publik.
+- **Peta dasar:** [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); kredit tampil di peta.
+- **Antarmuka:** tata letak dan tipografi merujuk ke [Reactive CSS](https://reactivecss.com/). Runtime `@reactivecss/core` 0.10.0 (MIT), Leaflet 1.9.4 (BSD-2-Clause), Instrument Sans dan Red Hat Mono (SIL OFL), serta ikon Lucide (ISC). Lisensi yang didistribusikan bersama aset ada di `docs/vendor/` dan `docs/assets/fonts/`.

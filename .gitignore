@@ -9,6 +9,7 @@ data/interim/
 outputs/*.html
 outputs/*.png
 outputs/*.csv
+outputs/portfolio/
 
 # Keep the sample schema file tracked.
 !data/sample_jatim_indicators.csv

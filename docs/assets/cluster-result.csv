@@ -1,0 +1,35 @@
+kode_wilayah,kabupaten_kota,cluster,profil_rasio,ipm,tpt,kemiskinan,rasio_cerai
+3501,Kabupaten Pacitan,0,Lebih rendah,70.19,1.83,13.65,29.318121517643934
+3502,Kabupaten Ponorogo,2,Sedang,72.5,4.66,9.53,29.83832239474948
+3503,Kabupaten Trenggalek,2,Sedang,71.73,4.52,10.63,31.098624297616738
+3504,Kabupaten Tulungagung,2,Sedang,74.61,5.65,6.53,32.388714733542315
+3505,Kabupaten Blitar,2,Sedang,72.49,4.91,8.69,39.99536822603057
+3506,Kabupaten Kediri,2,Sedang,73.96,5.79,10.72,30.17715858273134
+3507,Kabupaten Malang,2,Sedang,72.16,5.7,9.45,35.302969502407706
+3508,Kabupaten Lumajang,2,Sedang,67.87,3.67,8.93,31.144945188794154
+3509,Kabupaten Jember,2,Sedang,68.64,4.01,9.51,32.62608309264608
+3510,Kabupaten Banyuwangi,2,Sedang,72.61,4.75,7.34,38.065783728714884
+3511,Kabupaten Bondowoso,2,Sedang,67.99,4.15,13.34,33.32133861101115
+3512,Kabupaten Situbondo,2,Sedang,69.16,3.27,11.9,34.743439091265174
+3513,Kabupaten Probolinggo,0,Lebih rendah,67.79,3.24,17.19,25.894905920146854
+3514,Kabupaten Pasuruan,2,Sedang,70.29,5.48,9.24,18.508665860540106
+3515,Kabupaten Sidoarjo,1,Lebih tinggi,81.55,8.05,5.0,33.44867358708189
+3516,Kabupaten Mojokerto,2,Sedang,75.53,4.67,9.8,36.56565656565657
+3517,Kabupaten Jombang,2,Sedang,74.6,4.66,9.15,28.71597693008196
+3518,Kabupaten Nganjuk,2,Sedang,73.71,4.68,10.89,26.671601283000246
+3519,Kabupaten Madiun,2,Sedang,72.97,5.14,11.04,30.49372723593687
+3520,Kabupaten Magetan,2,Sedang,75.41,4.16,9.8,26.07783733395479
+3521,Kabupaten Ngawi,0,Lebih rendah,72.47,2.41,14.4,30.651781316696763
+3522,Kabupaten Bojonegoro,2,Sedang,70.85,4.63,12.18,29.592693680453497
+3523,Kabupaten Tuban,0,Lebih rendah,70.34,4.4,14.91,28.635014836795254
+3524,Kabupaten Lamongan,2,Sedang,74.53,5.46,12.42,27.905498463820322
+3525,Kabupaten Gresik,2,Sedang,77.98,6.82,10.96,23.25002827094877
+3526,Kabupaten Bangkalan,0,Lebih rendah,65.75,6.18,19.35,20.82158185162477
+3527,Kabupaten Sampang,0,Lebih rendah,64.13,2.72,21.76,20.91324200913242
+3528,Kabupaten Pamekasan,0,Lebih rendah,67.96,1.74,13.85,24.525833878351865
+3529,Kabupaten Sumenep,0,Lebih rendah,68.61,1.71,18.7,30.343796711509718
+3571,Kota Kediri,2,Sedang,80.44,4.06,7.15,32.663316582914575
+3573,Kota Malang,1,Lebih tinggi,83.39,6.8,4.26,47.54771188179766
+3574,Kota Probolinggo,2,Sedang,75.43,4.53,6.48,31.37973137973138
+3577,Kota Madiun,1,Lebih tinggi,82.71,5.85,4.74,34.66407010710808
+3578,Kota Surabaya,1,Lebih tinggi,83.45,6.76,4.65,35.387209754832014

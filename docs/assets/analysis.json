@@ -1,0 +1,49 @@
+{
+  "rows": 38,
+  "modeled": 34,
+  "excluded": {
+    "3572": "Data perceraian tidak tersedia",
+    "3575": "Rasio ekstrem pada input (138,61)",
+    "3576": "Data perceraian tidak tersedia",
+    "3579": "Data perceraian tidak tersedia"
+  },
+  "silhouette": {
+    "2": 0.2975323588134726,
+    "3": 0.3535071282529873,
+    "4": 0.3079110461223272,
+    "5": 0.26753331395472585
+  },
+  "cluster_profile": [
+    {
+      "cluster": 0,
+      "profil_rasio": "Lebih rendah",
+      "wilayah": 8,
+      "ipm": 68.405,
+      "tpt": 3.02875,
+      "kemiskinan": 16.72625,
+      "rasio_cerai": 26.388034755237697
+    },
+    {
+      "cluster": 2,
+      "profil_rasio": "Sedang",
+      "wilayah": 22,
+      "ipm": 72.97545454545455,
+      "tpt": 4.789545454545455,
+      "kemiskinan": 9.803636363636365,
+      "rasio_cerai": 30.933067319843122
+    },
+    {
+      "cluster": 1,
+      "profil_rasio": "Lebih tinggi",
+      "wilayah": 4,
+      "ipm": 82.775,
+      "tpt": 6.865,
+      "kemiskinan": 4.6625,
+      "rasio_cerai": 37.761916332704914
+    }
+  ],
+  "pca_variance": [
+    0.6802833583970739,
+    0.1937909906758419
+  ]
+}

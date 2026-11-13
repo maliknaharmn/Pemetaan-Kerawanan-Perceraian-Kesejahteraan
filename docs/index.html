@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Studi kasus data science oleh Muhammad Malik Nahar: profil rasio cerai dan kesejahteraan 34 kabupaten/kota di Jawa Timur dengan K-Means dan peta interaktif.">
+  <title>Pemetaan Rasio Cerai di Jawa Timur | Muhammad Malik Nahar</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    :root { --theme: state(0); --attr-data-background: var(--theme); }
+    .background-switch:on(click) { --theme: cycle(0, 1, 2, 3, 4, 5, 6, 7, 8, 9); }
+  </style>
+  <script src="./vendor/reactive-css/reactive-css.min.js" defer></script>
+  <script src="./assets/copy-snippet.js" defer></script>
+  <noscript><style>.map-frame,.background-switch{display:none}</style></noscript>
+</head>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></symbol>
+    <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-3 5 5 5-5m-5 5V3"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  </svg>
+  <a class="skip-link" href="#ringkasan">Lewati ke ringkasan</a>
+
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="wordmark" href="#top"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> Muhammad Malik Nahar</a>
+      <nav class="header-links" aria-label="Tautan proyek">
+        <a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan">GitHub</a>
+        <a class="about-link" href="https://github.com/maliknaharmn">more about me<svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
+      </nav>
+    </div>
+    <div class="context-bar">
+      <div class="shell context-row">
+        <p>Studi kasus 01 <span aria-hidden="true">·</span> Jawa Timur, 2023</p>
+        <button type="button" class="background-switch">ganti background</button>
+        <nav aria-label="Bagian halaman">
+          <a href="#peta">Peta</a>
+          <a href="#hasil">Hasil</a>
+          <a href="#cara-kerja">Cara kerja</a>
+          <a href="#reproduksi">Reproduksi</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" id="ringkasan" aria-labelledby="judul" tabindex="-1">
+      <h1 id="judul">Pemetaan Rasio Cerai di Jawa Timur</h1>
+      <ul class="stack" aria-label="Teknologi dan metode">
+        <li>Python</li><li>K-Means</li><li>Geospatial</li><li>Folium</li>
+      </ul>
+      <p>Saya mengolah indikator kesejahteraan dan rasio cerai tahun 2023 untuk mengelompokkan <strong>34 kabupaten/kota</strong> di Jawa Timur dan memetakan hasilnya.</p>
+    </section>
+
+    <section class="map-preview" id="peta" aria-labelledby="judul-peta">
+      <figure class="map-figure" data-ui>
+        <div class="map-heading">
+          <h2 id="judul-peta"><span class="live-mark" aria-hidden="true"></span>Peta interaktif</h2>
+          <a class="outline-link" href="./maps/map_cluster.html" target="_blank" rel="noopener">Buka peta penuh<svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
+        </div>
+        <iframe class="map-frame" src="./maps/map_cluster.html" title="Peta klaster rasio cerai kabupaten dan kota di Jawa Timur"></iframe>
+        <noscript><img class="map-still" src="./assets/peta-statis.png" alt="Peta Jawa Timur dengan tiga warna profil klaster dan abu-abu untuk wilayah yang tidak dianalisis."></noscript>
+        <figcaption class="map-caption">
+          <span>Klaster K-Means <span aria-hidden="true">·</span> 4 wilayah tidak dianalisis</span>
+          <a href="#sumber-data">Sumber data dan batas wilayah</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <details class="results-disclosure">
+      <summary class="read-row" aria-controls="hasil">
+        <span class="read-more">
+          <span class="read-label-closed">Read more</span><span class="read-label-open">Read less</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+        </span>
+      </summary>
+    <section class="results section-rule" id="hasil" aria-labelledby="judul-hasil" tabindex="-1">
+      <h2 id="judul-hasil">Hasil dan keterbatasan</h2>
+      <dl class="metrics">
+        <div><dt>Wilayah dianalisis</dt><dd>34 <small>/ 38</small></dd></div>
+        <div><dt>Klaster K-Means</dt><dd>3</dd></div>
+        <div><dt>Silhouette rata-rata</dt><dd>0,354</dd></div>
+      </dl>
+      <div class="results-grid">
+        <div>
+          <h3>Profil ketiga klaster</h3>
+          <p>Klaster dengan rerata rasio cerai tertinggi mencakup Kabupaten Sidoarjo, Kota Malang, Kota Madiun, dan Kota Surabaya. Rerata IPM-nya juga paling tinggi di antara ketiga klaster.</p>
+          <div class="table-scroll" role="region" aria-label="Tabel profil klaster" tabindex="0">
+            <table class="profile-table">
+              <caption>Rerata antarwilayah. Rasio: jumlah cerai per 100 nikah.</caption>
+              <thead><tr><th scope="col">Profil rasio</th><th scope="col">Wilayah</th><th scope="col">Rasio cerai</th><th scope="col">IPM</th><th scope="col">TPT (%)</th><th scope="col">Kemiskinan (%)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="swatch low" aria-hidden="true"></span>Lebih rendah</th><td>8</td><td>26,39</td><td>68,40</td><td>3,03</td><td>16,73</td></tr>
+                <tr><th scope="row"><span class="swatch mid" aria-hidden="true"></span>Sedang</th><td>22</td><td>30,93</td><td>72,98</td><td>4,79</td><td>9,80</td></tr>
+                <tr><th scope="row"><span class="swatch high" aria-hidden="true"></span>Lebih tinggi</th><td>4</td><td>37,76</td><td>82,78</td><td>6,86</td><td>4,66</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="text-action" href="./assets/cluster-result.csv" download>Unduh hasil CSV<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
+        </div>
+        <figure class="chart">
+          <img class="pca-chart" src="./assets/pca.png" loading="lazy" alt="Scatter plot PCA dari 34 wilayah dengan warna berdasarkan profil klaster. Kelompok rerata lebih tinggi terpisah, sementara kelompok sedang dan lebih rendah berdekatan.">
+          <figcaption><strong>Proyeksi PCA.</strong> PC1 dan PC2 merangkum 87,41% variasi fitur. PCA dipakai untuk visualisasi, bukan untuk melatih K-Means.</figcaption>
+        </figure>
+      </div>
+      <aside class="limitations" aria-labelledby="judul-batas">
+        <h3 id="judul-batas">Batas interpretasi</h3>
+        <ul>
+          <li><strong>Bukan peluang bercerai.</strong> Rasio membandingkan dua jumlah kejadian tahunan, bukan mengikuti pasangan yang menikah pada 2023.</li>
+          <li><strong>Klaster bukan ambang rasio.</strong> Empat fitur membentuk klaster. Nama profil diberikan setelahnya berdasarkan urutan rerata rasio, sehingga nilai antaranggota klaster dapat tumpang tindih.</li>
+          <li><strong>Eksploratif dan satu tahun.</strong> Silhouette 0,354 menunjukkan pemisahan terbatas. Hasil tidak membuktikan sebab-akibat, tidak memprediksi risiko individu, dan tidak mencakup empat wilayah yang dikeluarkan.</li>
+          <li><strong>Peka terhadap eksklusi.</strong> Memasukkan Kota Pasuruan mengubah pengelompokan 34 wilayah yang sama (ARI 0,313; 1 berarti identik) dan menghasilkan satu klaster beranggota tunggal.</li>
+        </ul>
+      </aside>
+    </section>
+    </details>
+
+    <div class="technical-grid section-rule">
+      <section id="cara-kerja" aria-labelledby="judul-alur">
+        <h2 id="judul-alur">Data dan cara kerja</h2>
+        <figure class="flow" aria-label="Alur analisis">
+          <ol>
+            <li>Input</li><li>Validasi</li><li>Klasterisasi</li><li>Pemetaan</li><li>Ekspor</li>
+          </ol>
+        </figure>
+
+        <h3 id="sumber-data">Input dan kamus data</h3>
+        <p>Satu baris per kabupaten/kota. Tabel indikator proyek merujuk ke <a href="https://jatim.bps.go.id/id/publication/2024/02/28/53a51c3ca566561a72d10bde">BPS Provinsi Jawa Timur</a>. Batas ADM2 berasal dari BPS, WFP, dan OCHA ROAP melalui <a href="https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>), dipilih untuk 38 wilayah dan dipasangkan dengan kode pada tabel proyek.</p>
+        <div class="table-scroll" role="region" aria-label="Kamus data" tabindex="0">
+          <table class="dictionary">
+            <thead><tr><th scope="col">Kolom</th><th scope="col">Definisi</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>kode_wilayah</code></th><td>Kunci penggabungan tabel dan batas wilayah</td></tr>
+              <tr><th scope="row"><code>ipm</code></th><td>Indeks Pembangunan Manusia (0–100)</td></tr>
+              <tr><th scope="row"><code>tpt</code></th><td>Tingkat pengangguran terbuka (%)</td></tr>
+              <tr><th scope="row"><code>kemiskinan</code></th><td>Persentase penduduk miskin (%)</td></tr>
+              <tr><th scope="row"><code>rasio_cerai</code></th><td>Jumlah cerai tercatat ÷ jumlah nikah tercatat × 100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Validasi dan penyiapan fitur</h3>
+        <p>Kota Blitar, Kota Mojokerto, dan Kota Batu tidak memiliki angka perceraian pada input. Kota Pasuruan dikeluarkan sebagai nilai ekstrem (138,61), bukan karena rasio ini secara matematis dibatasi 100. Model memakai empat fitur yang lengkap pada 34 wilayah; tidak ada nilai yang diimputasi dalam sampel final.</p>
+
+        <h3>Klasterisasi dan evaluasi</h3>
+        <p>Korelasi Pearson digunakan untuk melihat pola antarfitur. Fitur lalu distandardisasi dengan <code>StandardScaler</code>. K-Means dijalankan dengan <code>random_state=42</code> dan <code>n_init=10</code>; tiga klaster memberi silhouette tertinggi di antara <code>k=2–5</code>.</p>
+        <div class="evidence-grid">
+          <figure class="chart">
+            <img src="./assets/korelasi.png" loading="lazy" alt="Matriks Pearson: korelasi rasio cerai dengan IPM 0,50; TPT 0,24; dan kemiskinan minus 0,61.">
+            <figcaption><strong>Korelasi Pearson.</strong> Hubungan terkuat antarfitur: IPM dan kemiskinan (−0,79).</figcaption>
+          </figure>
+          <figure class="chart">
+            <img src="./assets/silhouette.png" loading="lazy" alt="Silhouette: k dua 0,298; k tiga 0,354; k empat 0,308; k lima 0,268.">
+            <figcaption><strong>Evaluasi K.</strong> Skor terbaik dalam rentang yang diuji diperoleh pada <code>k=3</code>.</figcaption>
+          </figure>
+        </div>
+        <h3>Pemetaan dan ekspor</h3>
+        <p>Hasil model digabungkan ke poligon dengan <em>left join</em> berdasarkan kode wilayah. Seluruh batas tetap tampil; empat wilayah di luar analisis berwarna abu-abu. Pipeline mengekspor peta Folium, tabel hasil, dan grafik. Situs hanya menyajikan artefak ini, tanpa menjalankan Python di browser.</p>
+      </section>
+
+      <section class="requirements" id="requirements" aria-labelledby="judul-requirements">
+        <h2 id="judul-requirements">System requirements</h2>
+        <h3>Pipeline analisis</h3>
+        <table class="requirement-table" aria-label="Kebutuhan pipeline analisis">
+          <thead><tr><th scope="col">ID</th><th scope="col">Kebutuhan dan kriteria penerimaan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>DS-01</code></th><td><strong>Input unik</strong><span>Validasi 38 kode unik dan cek kelengkapan empat fitur untuk 34 wilayah yang dimodelkan.</span></td></tr>
+            <tr><th scope="row"><code>DS-02</code></th><td><strong>Model dapat dijalankan ulang</strong><span>Gunakan scaler dan seed yang tetap. Verifikasi 3 klaster dan silhouette 0,354 pada input final.</span></td></tr>
+            <tr><th scope="row"><code>DS-03</code></th><td><strong>Join spasial lengkap</strong><span>Cocokkan profil klaster di CSV dan peta berdasarkan kode. Pertahankan 4 wilayah tanpa klaster.</span></td></tr>
+          </tbody>
+        </table>
+        <h3>Website</h3>
+        <table class="requirement-table" aria-label="Kebutuhan website">
+          <thead><tr><th scope="col">ID</th><th scope="col">Kebutuhan dan kriteria penerimaan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>WEB-01</code></th><td><strong>Peta interaktif</strong><span>Wilayah dapat diketuk atau diklik dan menampilkan profil serta rasio cerai; peta juga bisa dibuka penuh.</span></td></tr>
+            <tr><th scope="row"><code>WEB-02</code></th><td><strong>Dokumentasi dapat diakses</strong><span>Navigasi berfungsi dengan keyboard dan tanpa runtime Reactive CSS; tata letak tidak meluber di ponsel.</span></td></tr>
+            <tr><th scope="row"><code>WEB-03</code></th><td><strong>Hosting statis</strong><span>URL relatif untuk peta dan aset bekerja di subdirektori GitHub Pages tanpa backend.</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="reproduction section-rule" id="reproduksi" aria-labelledby="judul-reproduksi">
+      <div>
+        <h2 id="judul-reproduksi">Reproduksi</h2>
+        <p>Satu sel Colab untuk menghasilkan ulang CSV, grafik, dan peta Folium dari data proyek.</p>
+        <p class="artifact-links"><a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/data/data_jatim_indicators.csv">Data indikator</a> <span aria-hidden="true">·</span> <a href="./maps/jatim-adm2.geojson" download>Batas ADM2</a> <span aria-hidden="true">·</span> <a href="./assets/analysis.json">Ringkasan analisis</a></p>
+      </div>
+      <figure class="snippet">
+        <div class="snippet-panel">
+          <pre tabindex="0" aria-label="Script Python untuk Google Colab"><code id="colab-code"><span class="code-comment"># Google Colab · Python</span>
+%pip -q install scikit-learn==1.7.2 folium==0.20.0
+
+import sys
+from pathlib import Path
+from subprocess import run
+
+repo = Path("/content/rasio-cerai-jatim")
+url = "https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan.git"
+if not (repo / ".git").is_dir():
+    run(["git", "clone", "--depth", "1", url, str(repo)], check=True)
+
+run([sys.executable, "scripts/build_portfolio.py"], cwd=repo, check=True)</code></pre>
+          <button type="button" class="copy-code" aria-controls="colab-code" hidden><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button>
+        </div>
+        <figcaption><span>Output: <code>outputs/portfolio/</code></span><span class="copy-status" role="status"></span></figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <div class="footer-grid">
+      <div class="footer-identity">
+        <a class="wordmark" href="#top"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> Muhammad Malik Nahar</a>
+        <p>Studi kasus data science: pengelompokan kabupaten/kota di Jawa Timur berdasarkan indikator kesejahteraan dan rasio cerai tercatat.</p>
+      </div>
+      <nav aria-labelledby="footer-jelajahi">
+        <h2 id="footer-jelajahi">Jelajahi</h2>
+        <ul><li><a href="#peta">Peta interaktif</a></li><li><a href="#hasil">Hasil dan keterbatasan</a></li><li><a href="#cara-kerja">Data dan cara kerja</a></li><li><a href="#requirements">System requirements</a></li></ul>
+      </nav>
+      <nav aria-labelledby="footer-reproduksi">
+        <h2 id="footer-reproduksi">Reproduksi</h2>
+        <ul><li><a href="#reproduksi">Script Colab</a></li><li><a href="#sumber-data">Sumber data</a></li><li><a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan">Repositori GitHub</a></li></ul>
+      </nav>
+      <nav aria-labelledby="footer-portofolio">
+        <h2 id="footer-portofolio">Portofolio</h2>
+        <ul><li><a href="https://github.com/maliknaharmn">Profil GitHub</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer-meta"><span>Studi kasus 01 · Data 2023</span><span>Analisis eksploratif tingkat kabupaten/kota</span></div>
+  </footer>
+</body>
+</html>
