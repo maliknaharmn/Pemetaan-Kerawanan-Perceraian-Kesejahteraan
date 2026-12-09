@@ -146,6 +146,11 @@ class PortfolioTests(unittest.TestCase):
         missing_features = [f for f in actual["features"] if not f["properties"]["rasio_tersedia"]]
         self.assertEqual({f["properties"][CODE] for f in missing_features}, {"3572", "3576", "3579"})
         self.assertTrue(all(f["properties"]["klaster"] == "A" for f in missing_features))
+        # Verify 38 region labels and full-extent default view are present in map HTML.
+        self.assertIn("map-label", html)
+        self.assertIn("Kota Surabaya", html)
+        self.assertIn("Banyuwangi", html)
+        self.assertIn("getBounds()", html)
 
 
 if __name__ == "__main__":

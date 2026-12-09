@@ -32,6 +32,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib import patheffects
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch, PathPatch
 from matplotlib.path import Path as PlotPath
@@ -462,6 +463,37 @@ def save_geo_boundaries(welfare, source, dest):
     )
 
 
+# Verified label anchor coordinates (lon, lat) matching Figure 3 of the published paper.
+LABEL_ANCHORS = {
+    "3501": (111.146, -8.136), "3502": (111.4825, -7.9337),
+    "3503": (111.617, -8.243), "3504": (111.864, -8.121),
+    "3505": (112.301, -8.235), "3506": (112.1957, -7.8467),
+    "3507": (112.549, -8.272), "3508": (113.204, -8.150),
+    "3509": (113.5979, -8.2155), "3510": (114.198, -8.350),
+    "3511": (113.868, -7.929), "3512": (114.234, -7.775),
+    "3513": (113.380, -7.864), "3514": (112.812, -7.741),
+    "3515": (112.7125, -7.4463), "3516": (112.532, -7.659),
+    "3517": (112.273, -7.575), "3518": (111.896, -7.498),
+    "3519": (111.658, -7.716), "3520": (111.310, -7.592),
+    "3521": (111.2792, -7.4518), "3522": (111.7455, -7.2548),
+    "3523": (111.8994, -6.951), "3524": (112.240, -7.168),
+    "3525": (112.574, -7.073), "3526": (112.938, -6.980),
+    "3527": (113.256, -7.125), "3528": (113.509, -6.994),
+    "3529": (113.919, -7.035), "3571": (112.0075, -7.8188),
+    "3572": (112.1624, -8.1034), "3573": (112.6319, -7.9828),
+    "3574": (113.2051, -7.7708), "3575": (112.9099, -7.6522),
+    "3576": (112.4479, -7.4676), "3577": (111.5278, -7.6228),
+    "3578": (112.7439, -7.2753), "3579": (112.5305, -7.7895),
+}
+CITY_LABEL_POSITIONS = {
+    "3571": (112.078, -7.690), "3572": (112.105, -8.634),
+    "3573": (112.950, -8.580), "3574": (113.455, -7.463),
+    "3575": (113.086, -7.347), "3576": (111.975, -7.402),
+    "3577": (111.000, -7.838), "3578": (112.718, -6.686),
+    "3579": (112.375, -7.978),
+}
+
+
 def join_boundaries(boundaries_path, profile):
     """Join all 38 region profiles one-to-one onto ADM2 polygons."""
     shapes = json.loads(boundaries_path.read_text(encoding="utf-8"))
@@ -478,25 +510,38 @@ def join_boundaries(boundaries_path, profile):
         props["klaster_label"] = f"Klaster {row['klaster']}"
         props["rasio_tersedia"] = not missing_ratio
         if missing_ratio:
-            props["status_rasio"] = "Rasio cerai tidak tersedia (BPS: ...)"
             props["rasio_total_label"] = "Tidak tersedia"
-            props["rasio_talak_label"] = "Tidak tersedia"
-            props["rasio_gugat_label"] = "Tidak tersedia"
-            props["kejadian_label"] = f"{fmt_int(row['jumlah_nikah'])} nikah · cerai tidak tersedia"
+            props["talak_gugat_label"] = "Tidak tersedia"
         else:
-            props["status_rasio"] = (
-                "Tersedia (nilai ekstrem: 138,61)" if code == PASURUAN else "Tersedia (Tabel 4.5.2 BPS)"
-            )
             props["rasio_total_label"] = fmt_id(row["rasio_total"], 2)
-            props["rasio_talak_label"] = fmt_id(row["rasio_talak"], 2)
-            props["rasio_gugat_label"] = fmt_id(row["rasio_gugat"], 2)
-            props["kejadian_label"] = (
-                f"{fmt_int(row['jumlah_nikah'])} nikah · {fmt_int(row['jumlah_cerai'])} cerai "
-                f"({fmt_int(row['jumlah_cerai_talak'])} talak, {fmt_int(row['jumlah_cerai_gugat'])} gugat)"
-            )
+            props["talak_gugat_label"] = f"{fmt_id(row['rasio_talak'], 2)} / {fmt_id(row['rasio_gugat'], 2)}"
         for field in FEATURES:
             props[field] = fmt_id(row[field], 2)
     return shapes
+
+
+def build_label_specs(shapes):
+    """Prepare 38 region label entries (anchor, display text, optional city callout position)."""
+    specs = []
+    for feature in shapes["features"]:
+        props = feature["properties"]
+        code = str(props[CODE])
+        full_name = props[NAME]
+        lon, lat = LABEL_ANCHORS[code]
+        is_city = code in CITY_LABEL_POSITIONS
+        entry = {
+            "code": code,
+            "text": full_name if is_city else full_name.removeprefix("Kabupaten "),
+            "anchor": [lat, lon],
+            "is_city": is_city,
+        }
+        if is_city:
+            clon, clat = CITY_LABEL_POSITIONS[code]
+            entry["pos"] = [clat, clon]
+        else:
+            entry["pos"] = [lat, lon]
+        specs.append(entry)
+    return specs
 
 
 MAP_STYLE_CSS = """<title>Peta interaktif tipologi kesejahteraan dan rasio cerai Jawa Timur</title>
@@ -512,6 +557,23 @@ MAP_STYLE_CSS = """<title>Peta interaktif tipologi kesejahteraan dan rasio cerai
         .leaflet-tooltip table th, .leaflet-popup-content table th {text-align:left;padding:2px 10px 2px 0;white-space:nowrap;vertical-align:top;color:#46433e}
         .leaflet-tooltip table td, .leaflet-popup-content table td {padding:2px 0;vertical-align:top;color:#201e1a}
         path.missing-ratio {fill:url(#hatch-cluster-a)!important}
+        .map-label {background:transparent;border:0;pointer-events:none;white-space:nowrap;width:auto!important;height:auto!important}
+        .map-label span {
+          display:inline-block;
+          transform:translate(-50%,-50%);
+          font:600 9.2px/1.1 system-ui,-apple-system,sans-serif;
+          color:#151a1f;
+          letter-spacing:-0.01em;
+          text-shadow:
+            -1.1px -1.1px 0 rgba(255,255,255,0.92),
+             1.1px -1.1px 0 rgba(255,255,255,0.92),
+            -1.1px  1.1px 0 rgba(255,255,255,0.92),
+             1.1px  1.1px 0 rgba(255,255,255,0.92),
+             0      0     2.5px rgba(255,255,255,0.96);
+        }
+        .map-label-kota span {font-weight:700;color:#1d2733}
+        .zoom-mid .map-label span {font-size:10.5px}
+        .zoom-high .map-label span {font-size:11.5px}
         .map-legend {box-sizing:border-box;position:absolute;bottom:28px;left:12px;z-index:1000;background:white;
           border:1px solid #d2d4ce;border-radius:4px;padding:8px 10px;font:12px/1.45 system-ui,sans-serif}
         .map-legend b {display:block;margin-bottom:4px}
@@ -524,6 +586,9 @@ MAP_STYLE_CSS = """<title>Peta interaktif tipologi kesejahteraan dan rasio cerai
         }
         @media(max-width:600px){
           .folium-map{height:calc(100% - 88px)!important}
+          .map-label span{font-size:7.6px}
+          .zoom-mid .map-label span{font-size:9.2px}
+          .zoom-high .map-label span{font-size:10.5px}
           .map-legend{inset:auto 0 0;height:88px;border:0;border-top:1px solid #d2d4ce;
             border-radius:0;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:3px 8px;padding:6px 10px}
           .map-legend b{grid-column:1/-1;margin:0}
@@ -539,9 +604,9 @@ MAP_LEGEND_HTML = (
     '<line x1="0" y1="0" x2="0" y2="7" stroke="#151e26" stroke-width="2.1"/>'
     '</pattern></defs></svg>'
     '<aside class="map-legend" aria-label="Legenda peta"><b>Tipologi kesejahteraan (k = 2)</b>'
-    f'<span><i style="background:{PALETTE["A"]}"></i>Klaster A (n = 25)</span>'
-    f'<span><i style="background:{PALETTE["B"]}"></i>Klaster B (n = 13)</span>'
-    '<span><i class="swatch-missing"></i>Rasio cerai tidak tersedia (3 kota di Klaster A)</span>'
+    f'<span><i style="background:{PALETTE["A"]}"></i>Klaster A (25)</span>'
+    f'<span><i style="background:{PALETTE["B"]}"></i>Klaster B (13)</span>'
+    '<span><i class="swatch-missing"></i>Tanpa data cerai (3 kota di Klaster A)</span>'
     '</aside><noscript><img src="../assets/peta-statis.png" style="width:100%;height:auto" '
     'alt="Peta statis tipologi kesejahteraan 38 kabupaten dan kota di Jawa Timur tahun 2023"></noscript>'
 )
@@ -549,20 +614,17 @@ MAP_LEGEND_HTML = (
 TOOLTIP_SPEC = [
     (NAME, "Wilayah:"),
     ("klaster_label", "Tipologi:"),
-    ("rasio_total_label", "Rasio cerai total:"),
+    ("rasio_total_label", "Rasio total:"),
 ]
 
 POPUP_SPEC = [
     (NAME, "Wilayah:"),
     ("klaster_label", "Tipologi:"),
-    ("status_rasio", "Status rasio:"),
     ("rasio_total_label", "Rasio total (per 100 nikah):"),
-    ("rasio_talak_label", "Rasio cerai talak:"),
-    ("rasio_gugat_label", "Rasio cerai gugat:"),
+    ("talak_gugat_label", "Talak / Gugat:"),
     ("ipm", "IPM:"),
     ("tpt", "TPT (%):"),
-    ("kemiskinan", "Penduduk miskin (%):"),
-    ("kejadian_label", "Kejadian 2023:"),
+    ("kemiskinan", "Kemiskinan (%):"),
 ]
 
 
@@ -570,10 +632,40 @@ if MacroElement is not None:
     class MapControls(MacroElement):
         _template = Template("""
         {% macro script(this, kwargs) %}
-          const overview = {{ this.overview | tojson }};
           const map = {{ this._parent.get_name() }};
+          const regionLayer = {{ this.layer.get_name() }};
+          const labelSpecs = {{ this.label_specs | tojson }};
           map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
           map.attributionControl.addAttribution({{ this.credit | tojson }});
+          const labelLayer = L.layerGroup();
+          labelSpecs.forEach(function (item) {
+            if (item.is_city) {
+              L.polyline([item.anchor, item.pos], {
+                color: '#202936', weight: 0.85, opacity: 0.82, interactive: false
+              }).addTo(labelLayer);
+              L.circleMarker(item.anchor, {
+                radius: 2.1, color: '#ffffff', weight: 0.7, fillColor: '#151e26', fillOpacity: 1, interactive: false
+              }).addTo(labelLayer);
+            }
+            L.marker(item.pos, {
+              interactive: false,
+              keyboard: false,
+              icon: L.divIcon({
+                className: 'map-label' + (item.is_city ? ' map-label-kota' : ''),
+                html: '<span>' + item.text + '</span>',
+                iconSize: [0, 0],
+                iconAnchor: [0, 0]
+              })
+            }).addTo(labelLayer);
+          });
+          labelLayer.addTo(map);
+          function syncZoomClass() {
+            const z = map.getZoom();
+            const el = map.getContainer();
+            el.classList.toggle('zoom-mid', z >= 8.25 && z < 9.5);
+            el.classList.toggle('zoom-high', z >= 9.5);
+          }
+          map.on('zoomend', syncZoomClass);
           const resetView = L.control({position: 'topleft'});
           resetView.onAdd = function () {
             const box = L.DomUtil.create('div', 'leaflet-bar map-extent');
@@ -583,33 +675,35 @@ if MacroElement is not None:
             button.setAttribute('aria-label', 'Tampilkan seluruh wilayah Jawa Timur');
             L.DomEvent.disableClickPropagation(box);
             L.DomEvent.on(button, 'click', function () {
-              map.fitBounds({{ this.layer.get_name() }}.getBounds(), {padding: [14, 14], animate: false});
+              map.fitBounds(regionLayer.getBounds(), {padding: [16, 16], animate: false});
             });
             return box;
           };
           resetView.addTo(map);
-          map.fitBounds(overview, {padding: [14, 14], animate: false});
+          map.fitBounds(regionLayer.getBounds(), {padding: [16, 16], animate: false});
+          syncZoomClass();
+          const overlays = {'Label wilayah': labelLayer};
           if (location.protocol === 'https:' || location.protocol === 'http:') {
-            const streetMap = {{ this.basemap.get_name() }}.addTo(map);
-            L.control.layers({}, {OpenStreetMap: streetMap}).addTo(map);
+            overlays.OpenStreetMap = {{ this.basemap.get_name() }}.addTo(map);
           }
+          L.control.layers({}, overlays).addTo(map);
         {% endmacro %}
         """)
 
-        def __init__(self, layer, basemap):
+        def __init__(self, layer, basemap, label_specs):
             super().__init__()
             self._name = "MapControls"
             self.layer = layer
             self.basemap = basemap
-            self.overview = OVERVIEW
+            self.label_specs = label_specs
             self.credit = GEOMETRY_CREDIT
 
 
 def _render_leaflet_html(shapes, output, leaflet_base):
     """Render standalone Leaflet 1.9.4 choropleth HTML directly when Folium is unavailable."""
     shapes_json = json.dumps(shapes, ensure_ascii=False, separators=(",", ":"))
+    labels_json = json.dumps(build_label_specs(shapes), ensure_ascii=False, separators=(",", ":"))
     palette_json = json.dumps(PALETTE)
-    overview_json = json.dumps(OVERVIEW)
     credit_json = json.dumps(GEOMETRY_CREDIT)
     tooltip_json = json.dumps(TOOLTIP_SPEC, ensure_ascii=False)
     popup_json = json.dumps(POPUP_SPEC, ensure_ascii=False)
@@ -628,7 +722,7 @@ def _render_leaflet_html(shapes, output, leaflet_base):
   <script>
     (function () {{
       const palette = {palette_json};
-      const overview = {overview_json};
+      const labelSpecs = {labels_json};
       const tooltipSpec = {tooltip_json};
       const popupSpec = {popup_json};
       function esc(value) {{
@@ -642,8 +736,8 @@ def _render_leaflet_html(shapes, output, leaflet_base):
         ).join("") + "</table>";
       }}
       const map = L.map("map_jatim", {{
-        center: [-7.7, 112.7],
-        zoom: 8,
+        center: [-7.1, 113.5],
+        zoom: 7.5,
         zoomControl: true,
         preferCanvas: false,
         zoomSnap: 0.25,
@@ -684,13 +778,42 @@ def _render_leaflet_html(shapes, output, leaflet_base):
             }},
           }});
           layer.bindTooltip(buildTable(feature.properties, tooltipSpec), {{sticky: true}});
-          layer.bindPopup(buildTable(feature.properties, popupSpec), {{maxWidth: 340}});
+          layer.bindPopup(buildTable(feature.properties, popupSpec), {{maxWidth: 320}});
         }},
       }}).addTo(map);
       function geo_json_jatim_add(data) {{
         geo_json_jatim.addData(data);
       }}
       geo_json_jatim_add({shapes_json});
+      const labelLayer = L.layerGroup();
+      labelSpecs.forEach(function (item) {{
+        if (item.is_city) {{
+          L.polyline([item.anchor, item.pos], {{
+            color: "#202936", weight: 0.85, opacity: 0.82, interactive: false,
+          }}).addTo(labelLayer);
+          L.circleMarker(item.anchor, {{
+            radius: 2.1, color: "#ffffff", weight: 0.7, fillColor: "#151e26", fillOpacity: 1, interactive: false,
+          }}).addTo(labelLayer);
+        }}
+        L.marker(item.pos, {{
+          interactive: false,
+          keyboard: false,
+          icon: L.divIcon({{
+            className: "map-label" + (item.is_city ? " map-label-kota" : ""),
+            html: "<span>" + esc(item.text) + "</span>",
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+          }}),
+        }}).addTo(labelLayer);
+      }});
+      labelLayer.addTo(map);
+      function syncZoomClass() {{
+        const z = map.getZoom();
+        const el = map.getContainer();
+        el.classList.toggle("zoom-mid", z >= 8.25 && z < 9.5);
+        el.classList.toggle("zoom-high", z >= 9.5);
+      }}
+      map.on("zoomend", syncZoomClass);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
       map.attributionControl.addAttribution({credit_json});
       const resetView = L.control({{position: "topleft"}});
@@ -702,16 +825,19 @@ def _render_leaflet_html(shapes, output, leaflet_base):
         button.setAttribute("aria-label", "Tampilkan seluruh wilayah Jawa Timur");
         L.DomEvent.disableClickPropagation(box);
         L.DomEvent.on(button, "click", function () {{
-          map.fitBounds(geo_json_jatim.getBounds(), {{padding: [14, 14], animate: false}});
+          map.fitBounds(geo_json_jatim.getBounds(), {{padding: [16, 16], animate: false}});
         }});
         return box;
       }};
       resetView.addTo(map);
-      map.fitBounds(overview, {{padding: [14, 14], animate: false}});
+      map.fitBounds(geo_json_jatim.getBounds(), {{padding: [16, 16], animate: false}});
+      syncZoomClass();
+      const overlays = {{"Label wilayah": labelLayer}};
       if (location.protocol === "https:" || location.protocol === "http:") {{
         osm.addTo(map);
-        L.control.layers({{}}, {{OpenStreetMap: osm}}).addTo(map);
+        overlays.OpenStreetMap = osm;
       }}
+      L.control.layers({{}}, overlays).addTo(map);
     }})();
   </script>
 </body>
@@ -776,10 +902,10 @@ def render_map(shapes, output):
         popup=folium.GeoJsonPopup(
             fields=[field for field, _ in POPUP_SPEC],
             aliases=[alias for _, alias in POPUP_SPEC],
-            max_width=340,
+            max_width=320,
         ),
     ).add_to(m)
-    MapControls(layer, tiles).add_to(m)
+    MapControls(layer, tiles, build_label_specs(shapes)).add_to(m)
     m.save(output)
 
 
@@ -936,8 +1062,8 @@ def render_figures(result, profile, shapes, assets):
     ax.set_axisbelow(True)
     save_chart(fig, assets / "rasio-cerai.png", transparent=True)
 
-    # 5. Static choropleth fallback map (38 regions, Klaster A/B + hatched missing ratio)
-    fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
+    # 5. Static choropleth fallback map (38 regions, Klaster A/B + hatched missing ratio + labels)
+    fig, ax = plt.subplots(figsize=(9.2, 4.7), layout="constrained")
     ax.set_facecolor("#e9eeed")
     for feature in shapes["features"]:
         props = feature["properties"]
@@ -960,17 +1086,41 @@ def render_figures(result, profile, shapes, assets):
                     edgecolor="#151e26",
                     linewidth=0.55,
                 ))
+    halo = [patheffects.withStroke(linewidth=1.5, foreground="white")]
+    for item in build_label_specs(shapes):
+        alat, alon = item["anchor"]
+        plat, plon = item["pos"]
+        if item["is_city"]:
+            lbl = ax.annotate(
+                item["text"],
+                xy=(alon, alat),
+                xytext=(plon, plat),
+                ha="center",
+                va="center",
+                fontsize=6.4,
+                fontweight="semibold",
+                color="#1d2733",
+                arrowprops={"arrowstyle": "-", "linewidth": 0.55, "color": "#202936", "shrinkA": 1.2, "shrinkB": 1.5},
+                zorder=5,
+            )
+            ax.plot(alon, alat, "o", markersize=2.1, color="#151e26", markeredgecolor="white", markeredgewidth=0.4, zorder=5)
+        else:
+            lbl = ax.text(
+                plon, plat, item["text"], ha="center", va="center",
+                fontsize=6.3, fontweight="medium", color="#151a1f", zorder=5,
+            )
+        lbl.set_path_effects(halo)
     ax.autoscale_view()
     ax.set_aspect("equal")
     ax.set(xticks=[], yticks=[])
     for spine in ax.spines.values():
         spine.set_visible(False)
     handles = [
-        Patch(facecolor=PALETTE["A"], label="Klaster A (n = 25)"),
-        Patch(facecolor=PALETTE["B"], label="Klaster B (n = 13)"),
-        Patch(facecolor=PALETTE["A"], hatch="///", edgecolor="#151e26", label="Rasio cerai tidak tersedia (3 kota)"),
+        Patch(facecolor=PALETTE["A"], label="Klaster A (25)"),
+        Patch(facecolor=PALETTE["B"], label="Klaster B (13)"),
+        Patch(facecolor=PALETTE["A"], hatch="///", edgecolor="#151e26", label="Tanpa data cerai (3 kota)"),
     ]
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", edgecolor="#d2d4ce", fontsize=8.5)
+    ax.legend(handles=handles, loc="upper left", frameon=True, facecolor="white", edgecolor="#d2d4ce", fontsize=8.2)
     save_chart(fig, assets / "peta-statis.png")
 
 

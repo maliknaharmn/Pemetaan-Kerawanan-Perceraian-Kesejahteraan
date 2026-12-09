@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Studi kasus data science dan artikel terbit oleh Muhammad Malik Nahar: tipologi kesejahteraan 38 kabupaten/kota di Jawa Timur dengan K-Means (k=2) dan sebaran rasio cerai 2023 pada 35 wilayah.">
+  <meta name="description" content="Studi kasus data science oleh Muhammad Malik Nahar: tipologi kesejahteraan 38 kabupaten/kota di Jawa Timur dengan K-Means (k=2), peta interaktif berlabel, dan rasio cerai 2023.">
   <title>Tipologi Kesejahteraan &amp; Rasio Cerai Jawa Timur | Muhammad Malik Nahar</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/style.css">
@@ -69,9 +69,9 @@
     <section class="intro" id="ringkasan" aria-labelledby="judul" tabindex="-1">
       <h1 id="judul">Tipologi Kesejahteraan &amp; Rasio Cerai Jawa Timur</h1>
       <ul class="stack" aria-label="Teknologi dan metode">
-        <li>Python</li><li>K-Means</li><li>PCA</li><li>Leaflet</li><li>Khazanah 2026</li>
+        <li>Python</li><li>K-Means</li><li>Geospatial</li><li>Leaflet</li>
       </ul>
-      <p>Saya mengelompokkan seluruh <strong>38 kabupaten/kota</strong> di Jawa Timur berdasarkan tiga indikator kesejahteraan tahun 2023 (IPM, TPT, dan persentase penduduk miskin) menggunakan K-Means, lalu membandingkan sebaran rasio cerai total, cerai talak, dan cerai gugat pada <strong>35 wilayah</strong> dengan data pencatatan tersedia.</p>
+      <p>Pengelompokan seluruh <strong>38 kabupaten/kota</strong> di Jawa Timur berdasarkan indikator kesejahteraan 2023 (IPM, TPT, kemiskinan) dengan K-Means, diikuti perbandingan rasio cerai pada <strong>35 wilayah</strong>.</p>
     </section>
 
     <section class="map-preview" id="peta" aria-labelledby="judul-peta">
@@ -81,9 +81,9 @@
           <a class="outline-link" href="./maps/map_cluster.html" target="_blank" rel="noopener">Buka peta penuh<svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
         </div>
         <iframe class="map-frame" src="./maps/map_cluster.html" title="Peta tipologi kesejahteraan 38 kabupaten dan kota di Jawa Timur tahun 2023"></iframe>
-        <noscript><img class="map-still" src="./assets/peta-statis.png" alt="Peta Jawa Timur dengan dua warna klaster kesejahteraan (Klaster A dan B) serta arsiran untuk tiga kota tanpa data rasio cerai."></noscript>
+        <noscript><img class="map-still" src="./assets/peta-statis.png" alt="Peta Jawa Timur dengan dua warna klaster kesejahteraan (Klaster A dan B), label 38 wilayah, serta arsiran untuk tiga kota tanpa data rasio cerai."></noscript>
         <figcaption class="map-caption">
-          <span>Tipologi K-Means (k = 2) pada 38 wilayah <span aria-hidden="true">·</span> 3 kota tanpa data cerai ditandai arsir</span>
+          <span>Tipologi K-Means (k = 2) <span aria-hidden="true">·</span> 38 wilayah berlabel <span aria-hidden="true">·</span> 3 kota tanpa data cerai ditandai arsir</span>
           <a href="#sumber-data">Sumber data dan batas wilayah</a>
         </figcaption>
       </figure>
@@ -99,18 +99,18 @@
     <section class="results section-rule" id="hasil" aria-labelledby="judul-hasil" tabindex="-1">
       <h2 id="judul-hasil">Hasil dan keterbatasan</h2>
       <dl class="metrics">
-        <div><dt>Wilayah dimodelkan</dt><dd>38 <small>/ 38 (35 rasio)</small></dd></div>
-        <div><dt>Klaster K-Means</dt><dd>2 <small>(25 &amp; 13)</small></dd></div>
+        <div><dt>Wilayah dimodelkan</dt><dd>38 <small>/ 38</small></dd></div>
+        <div><dt>Klaster K-Means</dt><dd>2</dd></div>
         <div><dt>Silhouette rata-rata</dt><dd>0,416</dd></div>
       </dl>
       <div class="results-grid">
         <div class="results-tables">
           <h3>Centroid tipologi kesejahteraan</h3>
-          <p>Solusi <code>k=2</code> membagi 38 kabupaten/kota menjadi <strong>Klaster A</strong> (25 wilayah: 16 kabupaten dan 9 kota) dengan rata-rata IPM dan TPT lebih tinggi serta persentase penduduk miskin lebih rendah, dan <strong>Klaster B</strong> (13 kabupaten, termasuk seluruh empat kabupaten di Pulau Madura) dengan profil sebaliknya. Huruf klaster mengacu pada kombinasi tiga indikator tersebut, bukan satu peringkat tunggal.</p>
+          <p>Solusi <code>k=2</code> membagi Jawa Timur menjadi <strong>Klaster A</strong> (25 wilayah: 16 kabupaten dan 9 kota; IPM dan TPT lebih tinggi, kemiskinan lebih rendah) dan <strong>Klaster B</strong> (13 kabupaten, termasuk keempat kabupaten di Pulau Madura).</p>
           <div class="table-scroll" role="region" aria-label="Tabel centroid kesejahteraan per klaster" tabindex="0">
             <table class="profile-table">
-              <caption>Centroid dalam satuan asal pada seluruh 38 wilayah (2023).</caption>
-              <thead><tr><th scope="col">Klaster</th><th scope="col">Wilayah (n)</th><th scope="col">Rerata IPM</th><th scope="col">Rerata TPT (%)</th><th scope="col">Penduduk miskin (%)</th></tr></thead>
+              <caption>Centroid dalam satuan asal pada 38 wilayah (2023).</caption>
+              <thead><tr><th scope="col">Klaster</th><th scope="col">Wilayah</th><th scope="col">IPM</th><th scope="col">TPT (%)</th><th scope="col">Miskin (%)</th></tr></thead>
               <tbody>
                 <tr><th scope="row"><span class="swatch cluster-a" aria-hidden="true"></span>Klaster A</th><td>25</td><td>76,32</td><td>5,33</td><td>8,06</td></tr>
                 <tr><th scope="row"><span class="swatch cluster-b" aria-hidden="true"></span>Klaster B</th><td>13</td><td>68,60</td><td>3,38</td><td>14,59</td></tr>
@@ -118,28 +118,28 @@
             </table>
           </div>
 
-          <h3>Sebaran rasio cerai menurut jenis dan klaster</h3>
-          <p>Setelah keanggotaan klaster dibekukan, rasio cerai per 100 nikah tercatat diringkas pada 35 wilayah (22/25 di Klaster A dan 13/13 di Klaster B). Median rasio total Klaster A (<strong>31,88</strong>) lebih tinggi 2,29 daripada Klaster B (<strong>29,59</strong>), dengan rentang antarkuartil yang bertumpang tindih. Selisih median lebih nyata pada <strong>cerai gugat</strong> (23,41 vs 20,85), sementara median <strong>cerai talak</strong> hampir sama di kedua klaster (8,24 vs 8,26).</p>
+          <h3>Profil rasio cerai menurut jenis dan klaster</h3>
+          <p>Rasio cerai per 100 nikah dihitung setelah klaster dibekukan pada 35 wilayah (median provinsi 30,65). Median rasio total bertumpang tindih (<strong>31,88</strong> vs <strong>29,59</strong>); selisih lebih tampak pada <strong>cerai gugat</strong> (23,41 vs 20,85), sedangkan <strong>cerai talak</strong> hampir sama (8,24 vs 8,26).</p>
           <div class="table-scroll" role="region" aria-label="Tabel profil rasio cerai menurut jenis dan klaster" tabindex="0">
             <table class="ratio-table">
-              <caption>Rasio per 100 nikah tercatat (bobot sama per wilayah; median provinsi 30,65 pada n = 35).</caption>
-              <thead><tr><th scope="col">Jenis cerai</th><th scope="col">Klaster</th><th scope="col">Cakupan (n)</th><th scope="col">Median</th><th scope="col">Q1–Q3</th><th scope="col">Rerata</th></tr></thead>
+              <caption>Rasio per 100 nikah tercatat (bobot sama per wilayah).</caption>
+              <thead><tr><th scope="col">Jenis</th><th scope="col">Klaster</th><th scope="col">n</th><th scope="col">Median</th><th scope="col">Q1–Q3</th><th scope="col">Rerata</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Total</th><td><span class="swatch cluster-a" aria-hidden="true"></span>Klaster A</td><td>22/25</td><td>31,88</td><td>29,00–35,37</td><td>36,76</td></tr>
-                <tr><th scope="row">Total</th><td><span class="swatch cluster-b" aria-hidden="true"></span>Klaster B</td><td>13/13</td><td>29,59</td><td>25,89–31,14</td><td>28,66</td></tr>
-                <tr><th scope="row">Cerai talak</th><td><span class="swatch cluster-a" aria-hidden="true"></span>Klaster A</td><td>22/25</td><td>8,24</td><td>7,36–9,63</td><td>9,46</td></tr>
-                <tr><th scope="row">Cerai talak</th><td><span class="swatch cluster-b" aria-hidden="true"></span>Klaster B</td><td>13/13</td><td>8,26</td><td>7,88–9,12</td><td>8,62</td></tr>
-                <tr><th scope="row">Cerai gugat</th><td><span class="swatch cluster-a" aria-hidden="true"></span>Klaster A</td><td>22/25</td><td>23,41</td><td>21,93–26,48</td><td>27,30</td></tr>
-                <tr><th scope="row">Cerai gugat</th><td><span class="swatch cluster-b" aria-hidden="true"></span>Klaster B</td><td>13/13</td><td>20,85</td><td>17,69–22,89</td><td>20,04</td></tr>
+                <tr><th scope="row">Total</th><td><span class="swatch cluster-a" aria-hidden="true"></span>A</td><td>22/25</td><td>31,88</td><td>29,00–35,37</td><td>36,76</td></tr>
+                <tr><th scope="row">Total</th><td><span class="swatch cluster-b" aria-hidden="true"></span>B</td><td>13/13</td><td>29,59</td><td>25,89–31,14</td><td>28,66</td></tr>
+                <tr><th scope="row">Talak</th><td><span class="swatch cluster-a" aria-hidden="true"></span>A</td><td>22/25</td><td>8,24</td><td>7,36–9,63</td><td>9,46</td></tr>
+                <tr><th scope="row">Talak</th><td><span class="swatch cluster-b" aria-hidden="true"></span>B</td><td>13/13</td><td>8,26</td><td>7,88–9,12</td><td>8,62</td></tr>
+                <tr><th scope="row">Gugat</th><td><span class="swatch cluster-a" aria-hidden="true"></span>A</td><td>22/25</td><td>23,41</td><td>21,93–26,48</td><td>27,30</td></tr>
+                <tr><th scope="row">Gugat</th><td><span class="swatch cluster-b" aria-hidden="true"></span>B</td><td>13/13</td><td>20,85</td><td>17,69–22,89</td><td>20,04</td></tr>
               </tbody>
             </table>
           </div>
 
           <details class="membership-summary">
-            <summary>Daftar keanggotaan 38 kabupaten dan kota</summary>
-            <p><strong>Klaster A (25):</strong> Kabupaten Banyuwangi, Blitar, Gresik, Jombang, Kediri, Lamongan, Madiun, Magetan, Malang, Mojokerto, Nganjuk, Pasuruan, Ponorogo, Sidoarjo, Trenggalek, Tulungagung; Kota Batu*, Blitar*, Kediri, Madiun, Malang, Mojokerto*, Pasuruan, Probolinggo, Surabaya.</p>
-            <p><strong>Klaster B (13):</strong> Kabupaten Bangkalan, Bojonegoro, Bondowoso, Jember, Lumajang, Ngawi, Pacitan, Pamekasan, Probolinggo, Sampang, Situbondo, Sumenep, Tuban.</p>
-            <p class="membership-note">*Rasio cerai tidak tersedia pada Tabel 4.5.2 BPS (tanda elipsis).</p>
+            <summary>Daftar keanggotaan 38 wilayah</summary>
+            <p><strong>Klaster A (25):</strong> Kab. Banyuwangi, Blitar, Gresik, Jombang, Kediri, Lamongan, Madiun, Magetan, Malang, Mojokerto, Nganjuk, Pasuruan, Ponorogo, Sidoarjo, Trenggalek, Tulungagung; Kota Batu*, Blitar*, Kediri, Madiun, Malang, Mojokerto*, Pasuruan, Probolinggo, Surabaya.</p>
+            <p><strong>Klaster B (13):</strong> Kab. Bangkalan, Bojonegoro, Bondowoso, Jember, Lumajang, Ngawi, Pacitan, Pamekasan, Probolinggo, Sampang, Situbondo, Sumenep, Tuban.</p>
+            <p class="membership-note">*Rasio cerai tidak tersedia pada Tabel 4.5.2 BPS.</p>
           </details>
 
           <a class="text-action" href="./assets/cluster-result.csv" download>Unduh hasil CSV (38 wilayah)<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
@@ -147,21 +147,21 @@
         <div class="results-charts">
           <figure class="chart">
             <img class="transparent-chart" src="./assets/rasio-cerai.png" loading="lazy" alt="Boxplot dan titik rasio cerai total pada skala linear 0 sampai 150 untuk Klaster A (n=22, median 31,88) dan Klaster B (n=13, median 29,59), dengan anotasi Kota Pasuruan sebesar 138,61.">
-            <figcaption><strong>Distribusi rasio cerai per klaster.</strong> Seluruh 35 wilayah ditampilkan pada skala linear (kotak Q1–Q3, garis median). Kota Pasuruan (138,61 per 100 nikah) menarik rerata Klaster A ke atas sehingga pembacaan bertumpu pada median dan kuartil.</figcaption>
+            <figcaption><strong>Distribusi rasio cerai.</strong> Seluruh 35 wilayah pada skala linear (kotak Q1–Q3, garis median). Kota Pasuruan (138,61) menarik rerata Klaster A ke atas sehingga pembacaan bertumpu pada median.</figcaption>
           </figure>
           <figure class="chart">
             <img class="pca-chart" src="./assets/pca.png" loading="lazy" alt="Scatter plot PCA dari 38 kabupaten/kota berdasarkan tiga indikator kesejahteraan baku, dengan Klaster A (25 wilayah) dan Klaster B (13 wilayah) pada PC1 77,8% dan PC2 16,0%.">
-            <figcaption><strong>Proyeksi PCA kesejahteraan.</strong> PC1 (77,84%) dan PC2 (15,96%) merangkum 93,80% ragam tiga fitur baku. PCA digunakan untuk visualisasi, bukan untuk melatih K-Means.</figcaption>
+            <figcaption><strong>Proyeksi PCA kesejahteraan.</strong> PC1 (77,84%) dan PC2 (15,96%) merangkum 93,80% ragam tiga fitur baku. PCA dipakai hanya untuk visualisasi.</figcaption>
           </figure>
         </div>
       </div>
       <aside class="limitations" aria-labelledby="judul-batas">
         <h3 id="judul-batas">Batas interpretasi</h3>
         <ul>
-          <li><strong>Bukan peluang bercerai &amp; cakupan penduduk Muslim.</strong> Rasio membandingkan arus nikah dan cerai tercatat pada 2023 (Tabel 4.5.2 BPS) dari kohor perkawinan berbeda, sehingga nilai dapat melebihi 100 (Kota Pasuruan: 2.014 cerai dibanding 1.453 nikah).</li>
-          <li><strong>Pemisahan klaster terbatas.</strong> Silhouette 0,416 menunjukkan ringkasan eksploratif. Indeks Davies–Bouldin (0,868) dan Calinski–Harabasz (36,96) lebih menyukai <code>k=3</code>, namun silhouette <code>k=3</code> (0,378) berada di luar toleransi seleksi 0,02.</li>
-          <li><strong>Ketidaklengkapan data terkonsentrasi di Klaster A.</strong> Kota Blitar, Kota Mojokerto, dan Kota Batu memiliki data kesejahteraan lengkap tetapi tanpa entri cerai di BPS; cakupan perbandingan rasio adalah 22/25 di Klaster A dan 13/13 di Klaster B.</li>
-          <li><strong>Unit wilayah &amp; kepekaan nilai ekstrem.</strong> Inferensi tetap pada tingkat kabupaten/kota, tidak membuktikan sebab-akibat maupun risiko individu. Uji sensitivitas tanpa Kota Pasuruan menggeser rerata rasio total Klaster A dari 36,76 menjadi 31,91 (median 31,88 → 31,38) tanpa mengubah keanggotaan klaster.</li>
+          <li><strong>Bukan peluang bercerai &amp; cakupan Muslim.</strong> Rasio membandingkan arus nikah dan cerai 2023 (BPS Tabel 4.5.2) dari kohor berbeda sehingga nilai bisa melebihi 100 (Kota Pasuruan: 138,61).</li>
+          <li><strong>Pemisahan terbatas.</strong> Silhouette 0,416 bersifat eksploratif; DBI (0,868) dan CHI (36,96) lebih menyukai <code>k=3</code>, tetapi silhouette <code>k=3</code> (0,378) di luar toleransi 0,02.</li>
+          <li><strong>Cakupan rasio tidak merata.</strong> Kota Blitar, Kota Mojokerto, dan Kota Batu tanpa angka cerai di BPS dan seluruhnya masuk Klaster A (22/25 vs 13/13 di Klaster B).</li>
+          <li><strong>Unit wilayah &amp; sensitivitas.</strong> Inferensi tetap pada tingkat kabupaten/kota. Tanpa Kota Pasuruan, rerata Klaster A turun dari 36,76 menjadi 31,91 (median 31,88 → 31,38) dengan keanggotaan klaster tetap.</li>
         </ul>
       </aside>
     </section>
@@ -172,43 +172,42 @@
         <h2 id="judul-alur">Data dan cara kerja</h2>
         <figure class="flow" aria-label="Alur analisis">
           <ol>
-            <li>Input 38 wilayah</li><li>Standardisasi</li><li>K-Means &amp; stabilitas</li><li>Profil rasio (35)</li><li>Pemetaan &amp; ekspor</li>
+            <li>Input</li><li>Standardisasi</li><li>Klasterisasi</li><li>Profil rasio</li><li>Pemetaan</li>
           </ol>
         </figure>
 
         <h3 id="sumber-data">Input dan kamus data</h3>
-        <p>Unit analisis mencakup seluruh 38 wilayah (29 kabupaten dan 9 kota) di Jawa Timur pada 2023. Sumber indikator kesejahteraan merujuk ke <a href="https://jatim.bps.go.id/en/statistics-table/2/MzYjMg%3D%3D/indeks-pembangunan-">IPM seri UHH proyeksi SP2010</a>, TPT Sakernas Agustus 2023 (<a href="https://jatim.bps.go.id/id/statistics-table/2/NTQjMg==/tingkat-pengangguran-terbuka-tpt-menurut-kabupaten-kota.html">BPS Jawa Timur</a>), dan persentase penduduk miskin Susenas Maret 2023 pada Tabel 4.6.2 <a href="https://jatim.bps.go.id/id/publication/2024/02/28/53a51c3ca566561a72d10bde">Provinsi Jawa Timur Dalam Angka 2024</a>. Hitungan nikah, cerai talak, cerai gugat, dan total cerai penduduk Muslim bersumber dari Tabel 4.5.2 (hlm. 221–224) publikasi yang sama. Batas ADM2 berasal dari BPS, WFP, dan OCHA ROAP melalui <a href="https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>).</p>
+        <p>Seluruh 38 wilayah (29 kabupaten dan 9 kota) Jawa Timur pada 2023. Indikator kesejahteraan merujuk pada <a href="https://jatim.bps.go.id/en/statistics-table/2/MzYjMg%3D%3D/indeks-pembangunan-">IPM seri SP2010</a>, TPT Sakernas Agustus 2023 (<a href="https://jatim.bps.go.id/id/statistics-table/2/NTQjMg==/tingkat-pengangguran-terbuka-tpt-menurut-kabupaten-kota.html">BPS Jawa Timur</a>), serta kemiskinan Susenas Maret 2023 dan hitungan nikah–cerai Tabel 4.5.2 pada <a href="https://jatim.bps.go.id/id/publication/2024/02/28/53a51c3ca566561a72d10bde">Provinsi Jawa Timur Dalam Angka 2024</a>. Batas ADM2 diambil dari <a href="https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>).</p>
         <div class="table-scroll" role="region" aria-label="Kamus data" tabindex="0">
           <table class="dictionary">
-            <thead><tr><th scope="col">Kolom</th><th scope="col">Definisi dan peran</th></tr></thead>
+            <thead><tr><th scope="col">Kolom</th><th scope="col">Definisi</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>kode_wilayah</code></th><td>Kode 4 digit BPS untuk pencocokan satu-ke-satu tabel dan poligon ADM2</td></tr>
-              <tr><th scope="row"><code>ipm</code></th><td>Fitur klaster — Indeks Pembangunan Manusia 2023 seri SP2010 (64,13–83,45)</td></tr>
-              <tr><th scope="row"><code>tpt</code></th><td>Fitur klaster — Tingkat Pengangguran Terbuka Sakernas Agustus 2023 (1,71–8,05%)</td></tr>
-              <tr><th scope="row"><code>kemiskinan</code></th><td>Fitur klaster — Persentase penduduk miskin Susenas Maret 2023 (3,31–21,76%)</td></tr>
-              <tr><th scope="row"><code>jumlah_nikah</code></th><td>Penyebut profil eksternal — Nikah tercatat Muslim 2023 (38 wilayah, total 285.189)</td></tr>
-              <tr><th scope="row"><code>jumlah_cerai_talak</code> / <code>gugat</code></th><td>Pembilang profil eksternal — Cerai talak (24.113) dan cerai gugat (64.100) pada 35 wilayah</td></tr>
-              <tr><th scope="row"><code>rasio_total</code> / <code>talak</code> / <code>gugat</code></th><td>Jumlah cerai ÷ jumlah nikah × 100 (dihitung setelah keanggotaan klaster dibekukan)</td></tr>
+              <tr><th scope="row"><code>kode_wilayah</code></th><td>Kunci 4 digit penggabungan tabel dan batas ADM2</td></tr>
+              <tr><th scope="row"><code>ipm</code></th><td>Indeks Pembangunan Manusia 2023 seri SP2010 (64,13–83,45)</td></tr>
+              <tr><th scope="row"><code>tpt</code></th><td>Tingkat Pengangguran Terbuka Sakernas Agustus 2023 (1,71–8,05%)</td></tr>
+              <tr><th scope="row"><code>kemiskinan</code></th><td>Persentase penduduk miskin Susenas Maret 2023 (3,31–21,76%)</td></tr>
+              <tr><th scope="row"><code>jumlah_nikah</code></th><td>Nikah tercatat Muslim 2023 (38 wilayah, total 285.189)</td></tr>
+              <tr><th scope="row"><code>rasio_total/talak/gugat</code></th><td>Jumlah cerai ÷ jumlah nikah × 100 pada 35 wilayah (pascaklasterisasi)</td></tr>
             </tbody>
           </table>
         </div>
         <h3>Pemisahan fitur dan cakupan data</h3>
-        <p>Berbeda dari versi eksplorasi awal, tipologi dibentuk murni dari tiga indikator kesejahteraan pada seluruh 38 wilayah sebelum tabel perceraian dibaca. Pemisahan ini mencegah kebocoran target sehingga perbandingan rasio cerai antarklaster berdiri di atas profil kesejahteraan yang independen. Kota Blitar, Kota Mojokerto, dan Kota Batu tetap diklasterisasi (Klaster A) meski kolom cerainya kosong, sedangkan Kota Pasuruan (138,61) dipertahankan dan dibaca bersama median, kuartil, serta uji sensitivitas.</p>
+        <p>Klaster dibentuk hanya dari tiga indikator kesejahteraan pada seluruh 38 wilayah sebelum data cerai dibaca. Kota Blitar, Kota Mojokerto, dan Kota Batu tetap diklasterisasi (Klaster A), sedangkan Kota Pasuruan (138,61) dipertahankan dengan ringkasan median dan kuartil.</p>
 
-        <h3>Klasterisasi, evaluasi, dan stabilitas</h3>
-        <p>Ketiga fitur kesejahteraan distandardisasi dengan <code>StandardScaler</code>. K-Means (algoritma Lloyd, <code>k-means++</code>, <code>n_init=50</code>, <code>max_iter=1000</code>, <code>tol=1e-4</code>, <code>random_state=42</code>) dievaluasi pada <code>k=2–10</code>. Hanya <code>k=2</code> yang lolos aturan tanpa klaster tunggal dalam toleransi silhouette 0,02 (0,416 vs 0,378 pada <code>k=3</code>). Pengujian ulang dengan <strong>20 seed</strong> identik (ARI 1,00), <strong>38 leave-one-out</strong> mencapai median ARI 1,00 (minimum 0,891), dan pembanding <strong>Ward aglomeratif</strong> menghasilkan ARI 0,894 dengan perbedaan hanya pada Kabupaten Bojonegoro.</p>
+        <h3>Klasterisasi dan uji stabilitas</h3>
+        <p>Ketiga fitur distandardisasi dengan <code>StandardScaler</code> lalu dikelompokkan memakai K-Means (<code>k-means++</code>, <code>n_init=50</code>, <code>lloyd</code>, <code>random_state=42</code>) untuk <code>k=2–10</code>. Solusi <code>k=2</code> (silhouette 0,416) konsisten pada <strong>20 seed</strong> (ARI 1,00), <strong>38 leave-one-out</strong> (median ARI 1,00; min 0,891), dan pembanding <strong>Ward</strong> (ARI 0,894; berbeda hanya Kabupaten Bojonegoro).</p>
         <div class="evidence-grid">
           <figure class="chart">
             <img src="./assets/korelasi.png" loading="lazy" alt="Matriks korelasi Pearson tiga indikator kesejahteraan pada 38 wilayah: IPM dan kemiskinan minus 0,81; IPM dan TPT 0,62; TPT dan kemiskinan minus 0,56.">
-            <figcaption><strong>Korelasi Pearson (n = 38).</strong> Hubungan terkuat antarfitur kesejahteraan adalah IPM dan penduduk miskin (−0,81).</figcaption>
+            <figcaption><strong>Korelasi Pearson (n = 38).</strong> Korelasi terkuat: IPM dan kemiskinan (−0,81).</figcaption>
           </figure>
           <figure class="chart">
             <img src="./assets/silhouette.png" loading="lazy" alt="Grafik silhouette K-Means dan Ward untuk k dua hingga sepuluh: k dua tertinggi 0,416; k tiga 0,378; k enam hingga sepuluh memuat klaster tunggal.">
-            <figcaption><strong>Evaluasi kandidat k (2–10).</strong> <code>k=2</code> meraih silhouette terbaik tanpa klaster tunggal; <code>k=6–10</code> memuat klaster tunggal.</figcaption>
+            <figcaption><strong>Evaluasi K (2–10).</strong> <code>k=2</code> tertinggi tanpa klaster tunggal; <code>k=6–10</code> memuat klaster tunggal.</figcaption>
           </figure>
         </div>
         <h3>Pemetaan dan ekspor</h3>
-        <p>Hasil model digabungkan satu-ke-satu ke 38 poligon geoBoundaries ADM2 berdasarkan kode wilayah. Warna poligon menampilkan Klaster A dan Klaster B, sedangkan arsiran dan batas putus menandai tiga kota tanpa data rasio cerai tanpa membentuk kategori kesejahteraan baru. Pipeline mengekspor peta Leaflet, CSV 38 wilayah, ringkasan JSON, dan lima grafik; situs statis hanya menyajikan artefak ini tanpa menjalankan Python di browser.</p>
+        <p>Hasil model digabung satu-ke-satu ke 38 poligon ADM2 dengan label seluruh wilayah dan cakupan penuh sebagai tampilan awal. Arsiran menandai 3 kota tanpa data rasio. Situs statis menyajikan artefak hasil ekspor tanpa menjalankan Python di browser.</p>
       </section>
 
       <section class="requirements" id="requirements" aria-labelledby="judul-requirements">
@@ -217,18 +216,18 @@
         <table class="requirement-table" aria-label="Kebutuhan pipeline analisis">
           <thead><tr><th scope="col">ID</th><th scope="col">Kebutuhan dan kriteria penerimaan</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><code>DS-01</code></th><td><strong>Audit input 38 wilayah</strong><span>Validasi 38 kode unik, kelengkapan tiga fitur kesejahteraan, serta kecocokan <code>talak + gugat = total</code> pada 35 wilayah lengkap.</span></td></tr>
-            <tr><th scope="row"><code>DS-02</code></th><td><strong>Pemodelan independen &amp; stabil</strong><span>Bekukan klaster K-Means <code>k=2</code> (silhouette 0,416; SHA-256 partisi terkunci) sebelum membaca data cerai; verifikasi 20 seed (ARI 1,00), 38 LOO (min 0,891), dan Ward (ARI 0,894).</span></td></tr>
-            <tr><th scope="row"><code>DS-03</code></th><td><strong>Join spasial &amp; profil eksternal</strong><span>Cocokkan 38 poligon ADM2 dengan profil rasio total/talak/gugat; pertahankan 3 kota tanpa data cerai di Klaster A dengan tanda arsir.</span></td></tr>
+            <tr><th scope="row"><code>DS-01</code></th><td><strong>Input lengkap</strong><span>Validasi 38 kode unik, tiga fitur kesejahteraan, dan <code>talak + gugat = total</code> pada 35 wilayah.</span></td></tr>
+            <tr><th scope="row"><code>DS-02</code></th><td><strong>Model independen &amp; stabil</strong><span>Bekukan K-Means <code>k=2</code> (silhouette 0,416) sebelum join rasio; verifikasi 20 seed, 38 LOO, dan Ward.</span></td></tr>
+            <tr><th scope="row"><code>DS-03</code></th><td><strong>Join spasial lengkap</strong><span>Cocokkan 38 poligon ADM2 dengan label wilayah dan arsiran pada 3 kota tanpa data cerai.</span></td></tr>
           </tbody>
         </table>
         <h3>Website</h3>
         <table class="requirement-table" aria-label="Kebutuhan website">
           <thead><tr><th scope="col">ID</th><th scope="col">Kebutuhan dan kriteria penerimaan</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><code>WEB-01</code></th><td><strong>Peta interaktif</strong><span>Wilayah dapat diketuk atau diklik dan menampilkan klaster, indikator kesejahteraan, serta rasio cerai total/talak/gugat; peta juga bisa dibuka penuh.</span></td></tr>
-            <tr><th scope="row"><code>WEB-02</code></th><td><strong>Dokumentasi dapat diakses</strong><span>Navigasi berfungsi dengan keyboard dan tanpa runtime Reactive CSS; tata letak tetap rapi di ponsel tanpa meluber.</span></td></tr>
-            <tr><th scope="row"><code>WEB-03</code></th><td><strong>Hosting statis</strong><span>URL relatif untuk peta dan aset bekerja di subdirektori GitHub Pages tanpa backend.</span></td></tr>
+            <tr><th scope="row"><code>WEB-01</code></th><td><strong>Peta interaktif</strong><span>Tampil penuh secara default dengan label 38 wilayah, popup ringkas, dan tautan buka peta penuh.</span></td></tr>
+            <tr><th scope="row"><code>WEB-02</code></th><td><strong>Aksesibel &amp; responsif</strong><span>Navigasi keyboard berfungsi penuh dan tata letak tetap rapi di layar sempit.</span></td></tr>
+            <tr><th scope="row"><code>WEB-03</code></th><td><strong>Hosting statis</strong><span>URL relatif untuk peta dan aset bekerja langsung di subdirektori GitHub Pages tanpa backend.</span></td></tr>
           </tbody>
         </table>
       </section>
@@ -237,8 +236,8 @@
     <section class="reproduction section-rule" id="reproduksi" aria-labelledby="judul-reproduksi">
       <div>
         <h2 id="judul-reproduksi">Reproduksi</h2>
-        <p>Satu sel Colab untuk menghasilkan ulang CSV 38 wilayah, ringkasan JSON, grafik, dan peta interaktif sesuai metodologi artikel terbit.</p>
-        <p class="artifact-links"><a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/data/data_jatim_indicators.csv">Data indikator</a> <span aria-hidden="true">·</span> <a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/data/bps_divorce_types_2023.csv">Rincian cerai BPS</a> <span aria-hidden="true">·</span> <a href="./maps/jatim-adm2.geojson" download>Batas ADM2</a> <span aria-hidden="true">·</span> <a href="./assets/analysis.json">Ringkasan analisis</a></p>
+        <p>Satu sel Colab untuk menghasilkan ulang CSV 38 wilayah, ringkasan JSON, grafik, dan peta interaktif.</p>
+        <p class="artifact-links"><a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/data/data_jatim_indicators.csv">Data indikator</a> <span aria-hidden="true">·</span> <a href="https://github.com/maliknaharmn/Pemetaan-Kerawanan-Perceraian-Kesejahteraan/blob/main/data/bps_divorce_types_2023.csv">Rincian cerai BPS</a> <span aria-hidden="true">·</span> <a href="./maps/jatim-adm2.geojson" download>Batas ADM2</a> <span aria-hidden="true">·</span> <a href="./assets/analysis.json">Ringkasan JSON</a></p>
       </div>
       <figure class="snippet">
         <div class="snippet-panel">
@@ -263,39 +262,22 @@ run([sys.executable, "scripts/build_portfolio.py"], cwd=repo, check=True)</code>
 
     <section class="publication section-rule" id="publikasi" aria-labelledby="judul-publikasi">
       <div>
-        <p class="pub-kicker">Artikel Terbit · Khazanah: Jurnal Mahasiswa · Vol. 18, No. 2 (2026)</p>
-        <h2 id="judul-publikasi">Publikasi ilmiah</h2>
+        <h2 id="judul-publikasi">Publikasi</h2>
         <h3><a href="https://journal.uii.ac.id/khazanah/article/view/51313" target="_blank" rel="noopener noreferrer">Analisis Rasio Cerai Berdasarkan Tipologi Kesejahteraan Kabupaten/Kota di Jawa Timur Menggunakan <em>K-Means Clustering</em></a></h3>
-        <p>Hasil revisi akhir penelitian ini telah diterbitkan di <strong>Khazanah: Jurnal Mahasiswa</strong> (Universitas Islam Indonesia). Artikel ini menelaah sebaran rasio perceraian penduduk Muslim tahun 2023 di dalam dan di antara tipologi kesejahteraan 38 kabupaten/kota Jawa Timur dalam perspektif hukum keluarga dan pencatatan Peradilan Agama.</p>
-        <ul class="pub-findings">
-          <li><strong>Tipologi independen (n = 38):</strong> K-Means menghasilkan dua klaster kesejahteraan (25 dan 13 wilayah; silhouette 0,416) yang konsisten pada 20 seed (ARI 1,00), leave-one-out (median ARI 1,00), dan pembanding Ward (ARI 0,894).</li>
-          <li><strong>Kontras cerai gugat vs cerai talak (n = 35):</strong> Distribusi rasio total bertumpang tindih (median 31,88 vs 29,59 per 100 nikah); selisih median lebih tampak pada cerai gugat (23,41 vs 20,85), sementara cerai talak hampir identik (8,24 vs 8,26).</li>
-          <li><strong>Implikasi audit pencatatan:</strong> Tipologi kesejahteraan memberi dasar pembanding antarwilayah yang sebanding untuk menelusuri pencatatan perkara menurut domisili maupun yurisdiksi pengadilan, termasuk kekosongan entri di Kota Batu, Kota Blitar, dan Kota Mojokerto.</li>
-        </ul>
+        <p class="pub-venue">Khazanah: Jurnal Mahasiswa, Vol. 18, No. 2 (2026), hlm. 1–12 <span aria-hidden="true">·</span> Terbit 30 November 2026</p>
         <div class="pub-actions">
           <a class="outline-link" href="https://journal.uii.ac.id/khazanah/article/view/51313" target="_blank" rel="noopener noreferrer">Baca artikel di Khazanah UII<svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
           <a class="text-action" href="https://doi.org/10.20885/khazanah.vol18.iss2.art1" target="_blank" rel="noopener noreferrer">DOI: 10.20885/khazanah.vol18.iss2.art1<svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
         </div>
       </div>
 
-      <aside class="pub-record" aria-label="Metadata publikasi ilmiah">
-        <dl class="pub-meta">
-          <div><dt>Penulis</dt><dd>Muhammad Malik Nahar</dd></div>
-          <div><dt>Afiliasi</dt><dd>Program Studi Hukum Keluarga (Ahwal Syakhshiyah), FIAI, Universitas Islam Indonesia</dd></div>
-          <div><dt>Jurnal</dt><dd><em>Khazanah: Jurnal Mahasiswa</em>, Vol. 18, No. 2, 2026, hlm. 1–12</dd></div>
-          <div><dt>Terbit</dt><dd>30 November 2026 (Diterima 11 Agustus 2026 · Revisi 23 November 2026)</dd></div>
-          <div><dt>DOI</dt><dd><a href="https://doi.org/10.20885/khazanah.vol18.iss2.art1" target="_blank" rel="noopener noreferrer">10.20885/khazanah.vol18.iss2.art1</a></dd></div>
-          <div><dt>ISSN</dt><dd>E-ISSN 2745-8733 · P-ISSN 1979-519X</dd></div>
-        </dl>
-        <div class="pub-cite">
-          <div class="pub-cite-header">
-            <span class="pub-cite-label">Cara mensitasi (APA)</span>
-            <button type="button" class="copy-code" aria-controls="paper-citation" data-copy-label="Sitasi" hidden><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button>
-          </div>
+      <figure class="snippet pub-cite">
+        <div class="snippet-panel">
           <blockquote id="paper-citation" tabindex="0">Nahar, M. M. (2026). Analisis Rasio Cerai Berdasarkan Tipologi Kesejahteraan Kabupaten/Kota di Jawa Timur Menggunakan K-Means Clustering. Khazanah: Jurnal Mahasiswa, 18(2), 1–12. https://doi.org/10.20885/khazanah.vol18.iss2.art1</blockquote>
-          <span class="copy-status" role="status"></span>
+          <button type="button" class="copy-code" aria-controls="paper-citation" data-copy-label="Sitasi" hidden><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button>
         </div>
-      </aside>
+        <figcaption><span>Sitasi APA · E-ISSN 2745-8733 · P-ISSN 1979-519X</span><span class="copy-status" role="status"></span></figcaption>
+      </figure>
     </section>
   </main>
 
@@ -303,11 +285,11 @@ run([sys.executable, "scripts/build_portfolio.py"], cwd=repo, check=True)</code>
     <div class="footer-grid">
       <div class="footer-identity">
         <a class="wordmark" href="#top"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> Muhammad Malik Nahar</a>
-        <p>Studi kasus data science dan artikel terbit: tipologi kesejahteraan 38 kabupaten/kota di Jawa Timur serta sebaran rasio cerai tercatat tahun 2023.</p>
+        <p>Studi kasus data science: tipologi kesejahteraan 38 kabupaten/kota di Jawa Timur dan sebaran rasio cerai tercatat tahun 2023.</p>
       </div>
       <nav aria-labelledby="footer-jelajahi">
         <h2 id="footer-jelajahi">Jelajahi</h2>
-        <ul><li><a href="#peta">Peta interaktif</a></li><li><a href="#hasil">Hasil dan keterbatasan</a></li><li><a href="#cara-kerja">Data dan cara kerja</a></li><li><a href="#publikasi">Publikasi ilmiah</a></li></ul>
+        <ul><li><a href="#peta">Peta interaktif</a></li><li><a href="#hasil">Hasil dan keterbatasan</a></li><li><a href="#cara-kerja">Data dan cara kerja</a></li><li><a href="#publikasi">Publikasi</a></li></ul>
       </nav>
       <nav aria-labelledby="footer-reproduksi">
         <h2 id="footer-reproduksi">Reproduksi</h2>
@@ -318,7 +300,7 @@ run([sys.executable, "scripts/build_portfolio.py"], cwd=repo, check=True)</code>
         <ul><li><a href="https://maliknaharmn.github.io/prediksi-penduduk-miskin/">Studi kasus 02: Prediksi Kemiskinan</a></li><li><a href="https://github.com/maliknaharmn">Profil GitHub</a></li></ul>
       </nav>
     </div>
-    <div class="footer-meta"><span>Studi kasus 01 · Data BPS 2023 · Khazanah Vol. 18 No. 2</span><span>© 2026 Muhammad Malik Nahar</span></div>
+    <div class="footer-meta"><span>Studi kasus 01 · Data BPS 2023</span><span>© 2026 Muhammad Malik Nahar</span></div>
   </footer>
 </body>
 </html>
